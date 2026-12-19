@@ -1,6 +1,15 @@
 # Technical Report
 
-NLP Applications · Assignment 1 · Problem Statement 2
+NLP Applications · Assignment 1 · Problem Statement 2 · Group 47
+
+| Name | BITS ID |
+|---|---|
+| Wali Haider | 2025ab05295 |
+| Agarwal Rankit Atulkumar | 2025ab05296 |
+| Kavirayani Shankara Phanindra Sarma | 2025aa05471 |
+| Maria Philomine Preethi L | 2025aa05900 |
+
+Code repository: https://github.com/2025aa05471/NLPApplicationAssignmentGroup47
 
 The browser app handles spelling and wrong-word suggestions. The batch experiment compares the order of lightweight spelling and grammar corrections. See the [repository README](../README.md) for installation and reproduction commands.
 
