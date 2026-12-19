@@ -1,6 +1,15 @@
 # Intelligent Spell Checker
 
-NLP Applications · Assignment 1 · Problem Statement 2
+NLP Applications · Assignment 1 · Problem Statement 2 · Group 47
+
+| Name | BITS ID |
+|---|---|
+| Wali Haider | 2025ab05295 |
+| Agarwal Rankit Atulkumar | 2025ab05296 |
+| Kavirayani Shankara Phanindra Sarma | 2025aa05471 |
+| Maria Philomine Preethi L | 2025aa05900 |
+
+Code repository: https://github.com/2025aa05471/NLPApplicationAssignmentGroup47
 
 A Flask app that highlights English spelling and word-choice errors, ranks possible corrections, and lets the user accept, reject, or choose an alternative. A grammar component corrects subject–verb agreement, indefinite articles and plural agreement after quantifiers. The app and the batch experiment compare spelling-first and grammar-first correction.
 
