@@ -1,0 +1,396 @@
+{
+  "harper": "harper-cli 3.4.0",
+  "macos": "26.7.1",
+  "cases": [
+    {
+      "id": "G03",
+      "category": "agreement",
+      "original": "They is ready for the inspection.",
+      "edits": [
+        {
+          "token_index": 1,
+          "start": 5,
+          "end": 7,
+          "original": "is",
+          "acceptable": [
+            "are"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "They are ready for the inspection."
+      ],
+      "harper": [
+        {
+          "rule": "PronounInflectionBe",
+          "kind": "Agreement",
+          "span": {
+            "char_start": 5,
+            "char_end": 7
+          },
+          "line": 1,
+          "column": 6,
+          "message": "Make the verb agree with its subject.",
+          "priority": 30,
+          "suggestions": [
+            "Replace with: “are”"
+          ],
+          "matched_text": "is"
+        }
+      ],
+      "macos_proofreading": [
+        {
+          "details": [
+            {
+              "NSGrammarConfidenceScore": 1,
+              "NSGrammarCorrections": [
+                "am",
+                "are"
+              ],
+              "NSGrammarIssueType": 0,
+              "NSGrammarRange": {
+                "length": 2,
+                "location": 5
+              },
+              "NSGrammarUserDescription": "The word ‘is’ may not agree with the rest of the sentence."
+            }
+          ],
+          "flagged": "They is ready for the inspection.",
+          "length_utf16": 33,
+          "start_utf16": 0,
+          "type": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "category": "preposition",
+      "original": "The train arrived to the station at dusk.",
+      "edits": [
+        {
+          "token_index": 3,
+          "start": 18,
+          "end": 20,
+          "original": "to",
+          "acceptable": [
+            "at"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "The train arrived at the station at dusk."
+      ],
+      "harper": [
+        {
+          "rule": "ArriveTo",
+          "kind": "Usage",
+          "span": {
+            "char_start": 18,
+            "char_end": 20
+          },
+          "line": 1,
+          "column": 19,
+          "message": "If the noun is a destination, use 'at' or 'in' instead of 'to'.",
+          "priority": 127,
+          "suggestions": [
+            "Replace with: “at”",
+            "Replace with: “in”"
+          ],
+          "matched_text": "to"
+        }
+      ],
+      "macos_proofreading": []
+    },
+    {
+      "id": "G09",
+      "category": "spelling and article",
+      "original": "I packed a urgnt message for the courier.",
+      "edits": [
+        {
+          "token_index": 2,
+          "start": 9,
+          "end": 10,
+          "original": "a",
+          "acceptable": [
+            "an"
+          ]
+        },
+        {
+          "token_index": 3,
+          "start": 11,
+          "end": 16,
+          "original": "urgnt",
+          "acceptable": [
+            "urgent"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "I packed an urgent message for the courier."
+      ],
+      "harper": [
+        {
+          "rule": "AnA",
+          "kind": "Miscellaneous",
+          "span": {
+            "char_start": 9,
+            "char_end": 10
+          },
+          "line": 1,
+          "column": 10,
+          "message": "Incorrect indefinite article.",
+          "priority": 31,
+          "suggestions": [
+            "Replace with: “an”"
+          ],
+          "matched_text": "a"
+        },
+        {
+          "rule": "SpellCheck",
+          "kind": "Spelling",
+          "span": {
+            "char_start": 11,
+            "char_end": 16
+          },
+          "line": 1,
+          "column": 12,
+          "message": "Did you mean to spell `urgnt` this way?",
+          "priority": 32,
+          "suggestions": [
+            "Replace with: “urgent”",
+            "Replace with: “urging”",
+            "Replace with: “front”"
+          ],
+          "matched_text": "urgnt"
+        }
+      ],
+      "macos_proofreading": [
+        {
+          "flagged": "urgnt",
+          "length_utf16": 5,
+          "start_utf16": 11,
+          "suggestions": [
+            "urgent",
+            "grunt"
+          ],
+          "type": "spelling"
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "category": "spelling and article",
+      "original": "She bought an unniform for work.",
+      "edits": [
+        {
+          "token_index": 2,
+          "start": 11,
+          "end": 13,
+          "original": "an",
+          "acceptable": [
+            "a"
+          ]
+        },
+        {
+          "token_index": 3,
+          "start": 14,
+          "end": 22,
+          "original": "unniform",
+          "acceptable": [
+            "uniform"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "She bought a uniform for work."
+      ],
+      "harper": [
+        {
+          "rule": "SpellCheck",
+          "kind": "Spelling",
+          "span": {
+            "char_start": 14,
+            "char_end": 22
+          },
+          "line": 1,
+          "column": 15,
+          "message": "Did you mean to spell `unniform` this way?",
+          "priority": 32,
+          "suggestions": [
+            "Replace with: “uniform”",
+            "Replace with: “uniforms”",
+            "Replace with: “cuneiform”"
+          ],
+          "matched_text": "unniform"
+        }
+      ],
+      "macos_proofreading": [
+        {
+          "flagged": "unniform",
+          "length_utf16": 8,
+          "start_utf16": 14,
+          "suggestions": [
+            "uniform",
+            "unciform"
+          ],
+          "type": "spelling"
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "category": "spelling and agreement",
+      "original": "She hvae a desk by the window.",
+      "edits": [
+        {
+          "token_index": 1,
+          "start": 4,
+          "end": 8,
+          "original": "hvae",
+          "acceptable": [
+            "has"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "She has a desk by the window."
+      ],
+      "harper": [
+        {
+          "rule": "SpellCheck",
+          "kind": "Spelling",
+          "span": {
+            "char_start": 4,
+            "char_end": 8
+          },
+          "line": 1,
+          "column": 5,
+          "message": "Did you mean to spell `hvae` this way?",
+          "priority": 63,
+          "suggestions": [
+            "Replace with: “have”",
+            "Replace with: “has”",
+            "Replace with: “home”"
+          ],
+          "matched_text": "hvae"
+        }
+      ],
+      "macos_proofreading": [
+        {
+          "flagged": "hvae",
+          "length_utf16": 4,
+          "start_utf16": 4,
+          "suggestions": [
+            "have"
+          ],
+          "type": "spelling"
+        },
+        {
+          "details": [
+            {
+              "NSGrammarRange": {
+                "length": 30,
+                "location": 0
+              },
+              "NSGrammarUserDescription": "This may be a sentence fragment."
+            }
+          ],
+          "flagged": "She hvae a desk by the window.",
+          "length_utf16": 30,
+          "start_utf16": 0,
+          "type": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "G16",
+      "category": "contextual word",
+      "original": "The room was to warm for the guests.",
+      "edits": [
+        {
+          "token_index": 3,
+          "start": 13,
+          "end": 15,
+          "original": "to",
+          "acceptable": [
+            "too"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "The room was too warm for the guests."
+      ],
+      "harper": [],
+      "macos_proofreading": []
+    },
+    {
+      "id": "G19",
+      "category": "multiple valid corrections",
+      "original": "They asked for a cak after lunch.",
+      "edits": [
+        {
+          "token_index": 4,
+          "start": 17,
+          "end": 20,
+          "original": "cak",
+          "acceptable": [
+            "cake",
+            "cap",
+            "car"
+          ]
+        }
+      ],
+      "acceptable_sentences": [
+        "They asked for a cake after lunch.",
+        "They asked for a cap after lunch.",
+        "They asked for a car after lunch."
+      ],
+      "harper": [
+        {
+          "rule": "SpellCheck",
+          "kind": "Spelling",
+          "span": {
+            "char_start": 17,
+            "char_end": 20
+          },
+          "line": 1,
+          "column": 18,
+          "message": "Did you mean to spell `cak` this way?",
+          "priority": 32,
+          "suggestions": [
+            "Replace with: “cat”",
+            "Replace with: “cake”",
+            "Replace with: “car”"
+          ],
+          "matched_text": "cak"
+        }
+      ],
+      "macos_proofreading": [
+        {
+          "flagged": "cak",
+          "length_utf16": 3,
+          "start_utf16": 17,
+          "suggestions": [
+            "cal",
+            "can",
+            "cad",
+            "car",
+            "cam"
+          ],
+          "type": "spelling"
+        }
+      ]
+    },
+    {
+      "id": "G21",
+      "category": "clean",
+      "original": "She has a university degree.",
+      "edits": [],
+      "acceptable_sentences": [
+        "She has a university degree."
+      ],
+      "harper": [],
+      "macos_proofreading": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Spell Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="shell"><span class="brand">NLP Applications</span></div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Context Spell Checker</h1>
+      <p>Find spelling and word-choice errors, then review each suggested change.</p>
+    </div>
+    <form id="checker" class="panel">
+      <div class="field-header">
+        <label for="text">Text to check</label>
+        <button type="button" id="sample" class="text-button">Load example</button>
+      </div>
+      <textarea id="text" name="text" rows="6" maxlength="5000" spellcheck="false"
+        placeholder="Type or paste your text here…" required></textarea>
+      <details>
+        <summary>Custom glossary</summary>
+        <label for="glossary">Names and terms to preserve, separated by commas</label>
+        <input id="glossary" name="glossary" maxlength="500" spellcheck="false"
+          placeholder="For example, Aconex, Kubernetes">
+      </details>
+      <div class="form-actions">
+        <button id="check" type="submit" class="primary">Check text</button>
+        <span id="status" role="status"></span>
+      </div>
+    </form>
+    <section id="review" aria-labelledby="review-heading" hidden>
+      <div class="review-heading">
+        <h2 id="review-heading">Review suggestions</h2>
+        <button id="apply" type="button" class="primary">Apply selected changes</button>
+      </div>
+      <div class="comparison">
+        <article class="panel"><h3>Original text</h3><p id="original" class="passage"></p></article>
+        <article class="panel"><h3>Corrected text</h3><p id="corrected" class="passage"></p></article>
+      </div>
+      <div id="issues"></div>
+      <div class="review-heading">
+        <h2>Grammar-aware comparison</h2>
+        <button id="compare" type="button" class="primary">Compare correction orders</button>
+      </div>
+      <div class="comparison" id="strategies" hidden>
+        <article class="panel"><h3>Spelling, then grammar</h3><p class="passage" id="spell-first-middle"></p><p class="passage" id="spell-first-final"></p></article>
+        <article class="panel"><h3>Grammar, then spelling</h3><p class="passage" id="grammar-first-middle"></p><p class="passage" id="grammar-first-final"></p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+

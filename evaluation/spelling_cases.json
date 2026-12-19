@@ -1,0 +1,769 @@
+[
+  {
+    "id": "S01",
+    "category": "deletion",
+    "original": "Please send the documnt before Friday.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 16,
+        "end": 23,
+        "original": "documnt",
+        "acceptable": [
+          "document"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Please send the document before Friday."
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "insertion",
+    "original": "Please review the resullt today.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 18,
+        "end": 25,
+        "original": "resullt",
+        "acceptable": [
+          "result"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Please review the result today."
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "substitution",
+    "original": "The weathsr forecast predicts rain.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 4,
+        "end": 11,
+        "original": "weathsr",
+        "acceptable": [
+          "weather"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The weather forecast predicts rain."
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "transposition",
+    "original": "The custmoer called this morning.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 4,
+        "end": 12,
+        "original": "custmoer",
+        "acceptable": [
+          "customer"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The customer called this morning."
+    ]
+  },
+  {
+    "id": "S05",
+    "category": "transposition",
+    "original": "She sent teh file to her manager.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 9,
+        "end": 12,
+        "original": "teh",
+        "acceptable": [
+          "the"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She sent the file to her manager."
+    ]
+  },
+  {
+    "id": "S06",
+    "category": "deletion",
+    "original": "We lost the conection during the call.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 12,
+        "end": 21,
+        "original": "conection",
+        "acceptable": [
+          "connection"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We lost the connection during the call."
+    ]
+  },
+  {
+    "id": "S07",
+    "category": "insertion",
+    "original": "He printed the wrongg address.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 15,
+        "end": 21,
+        "original": "wrongg",
+        "acceptable": [
+          "wrong"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "He printed the wrong address."
+    ]
+  },
+  {
+    "id": "S08",
+    "category": "substitution",
+    "original": "Call the ofgice before noon.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 9,
+        "end": 15,
+        "original": "ofgice",
+        "acceptable": [
+          "office"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Call the office before noon."
+    ]
+  },
+  {
+    "id": "S09",
+    "category": "real-word",
+    "original": "We worked form home on Monday.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 10,
+        "end": 14,
+        "original": "form",
+        "acceptable": [
+          "from"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We worked from home on Monday."
+    ]
+  },
+  {
+    "id": "S10",
+    "category": "real-word",
+    "original": "They asked whether to repair the break pads.",
+    "edits": [
+      {
+        "token_index": 6,
+        "start": 33,
+        "end": 38,
+        "original": "break",
+        "acceptable": [
+          "brake"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They asked whether to repair the brake pads."
+    ]
+  },
+  {
+    "id": "S11",
+    "category": "real-word",
+    "original": "The policy may effect productivity.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 15,
+        "end": 21,
+        "original": "effect",
+        "acceptable": [
+          "affect"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The policy may affect productivity."
+    ]
+  },
+  {
+    "id": "S12",
+    "category": "real-word",
+    "original": "Please wait hear while I fetch the forms.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 12,
+        "end": 16,
+        "original": "hear",
+        "acceptable": [
+          "here"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Please wait here while I fetch the forms."
+    ]
+  },
+  {
+    "id": "S13",
+    "category": "real-word",
+    "original": "Her bag had a lose strap.",
+    "edits": [
+      {
+        "token_index": 4,
+        "start": 14,
+        "end": 18,
+        "original": "lose",
+        "acceptable": [
+          "loose"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Her bag had a loose strap."
+    ]
+  },
+  {
+    "id": "S14",
+    "category": "real-word",
+    "original": "The meal was to expensive.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 13,
+        "end": 15,
+        "original": "to",
+        "acceptable": [
+          "too"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The meal was too expensive."
+    ]
+  },
+  {
+    "id": "S15",
+    "category": "real-word",
+    "original": "The pilot left the plain at noon.",
+    "edits": [
+      {
+        "token_index": 4,
+        "start": 19,
+        "end": 24,
+        "original": "plain",
+        "acceptable": [
+          "plane"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The pilot left the plane at noon."
+    ]
+  },
+  {
+    "id": "S16",
+    "category": "multiple",
+    "original": "Fix the brokn cable and restert the server.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 8,
+        "end": 13,
+        "original": "brokn",
+        "acceptable": [
+          "broken"
+        ]
+      },
+      {
+        "token_index": 5,
+        "start": 24,
+        "end": 31,
+        "original": "restert",
+        "acceptable": [
+          "restart"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Fix the broken cable and restart the server."
+    ]
+  },
+  {
+    "id": "S17",
+    "category": "multiple",
+    "original": "Please attaach the invioce to your reply.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 7,
+        "end": 14,
+        "original": "attaach",
+        "acceptable": [
+          "attach"
+        ]
+      },
+      {
+        "token_index": 3,
+        "start": 19,
+        "end": 26,
+        "original": "invioce",
+        "acceptable": [
+          "invoice"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Please attach the invoice to your reply."
+    ]
+  },
+  {
+    "id": "S18",
+    "category": "multiple",
+    "original": "The meting was cancalled this morning.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 4,
+        "end": 10,
+        "original": "meting",
+        "acceptable": [
+          "meeting"
+        ]
+      },
+      {
+        "token_index": 3,
+        "start": 15,
+        "end": 24,
+        "original": "cancalled",
+        "acceptable": [
+          "cancelled",
+          "canceled"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The meeting was cancelled this morning.",
+      "The meeting was canceled this morning."
+    ]
+  },
+  {
+    "id": "S19",
+    "category": "multiple",
+    "original": "They entered the incorect pasword.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 17,
+        "end": 25,
+        "original": "incorect",
+        "acceptable": [
+          "incorrect"
+        ]
+      },
+      {
+        "token_index": 4,
+        "start": 26,
+        "end": 33,
+        "original": "pasword",
+        "acceptable": [
+          "password"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They entered the incorrect password."
+    ]
+  },
+  {
+    "id": "S20",
+    "category": "ambiguous",
+    "original": "They ordered the cak.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 17,
+        "end": 20,
+        "original": "cak",
+        "acceptable": [
+          "cake",
+          "cap",
+          "car"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They ordered the cake.",
+      "They ordered the cap.",
+      "They ordered the car."
+    ]
+  },
+  {
+    "id": "S21",
+    "category": "ambiguous",
+    "original": "We need another coty on the map.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 16,
+        "end": 20,
+        "original": "coty",
+        "acceptable": [
+          "city",
+          "county"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We need another city on the map.",
+      "We need another county on the map."
+    ]
+  },
+  {
+    "id": "S22",
+    "category": "ambiguous",
+    "original": "I found the batery beside the door.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 12,
+        "end": 18,
+        "original": "batery",
+        "acceptable": [
+          "battery"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "I found the battery beside the door."
+    ]
+  },
+  {
+    "id": "S23",
+    "category": "domain and proper noun",
+    "original": "Ada tested the Flask app on Kubernetes.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Ada tested the Flask app on Kubernetes."
+    ]
+  },
+  {
+    "id": "S24",
+    "category": "domain and proper noun",
+    "original": "The API returns JSON over HTTPS.",
+    "edits": [],
+    "acceptable_sentences": [
+      "The API returns JSON over HTTPS."
+    ]
+  },
+  {
+    "id": "S25",
+    "category": "domain and proper noun",
+    "original": "Kubernetes handles the microservices.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Kubernetes handles the microservices."
+    ]
+  },
+  {
+    "id": "S26",
+    "category": "domain and proper noun",
+    "original": "Quinleigh joined the call from Seattle.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Quinleigh joined the call from Seattle."
+    ]
+  },
+  {
+    "id": "S27",
+    "category": "domain and proper noun",
+    "original": "Please uplaod the code to GitHub.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 7,
+        "end": 13,
+        "original": "uplaod",
+        "acceptable": [
+          "upload"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Please upload the code to GitHub."
+    ]
+  },
+  {
+    "id": "S28",
+    "category": "clean",
+    "original": "We should confirm the date before sending the notice.",
+    "edits": [],
+    "acceptable_sentences": [
+      "We should confirm the date before sending the notice."
+    ]
+  },
+  {
+    "id": "S29",
+    "category": "clean",
+    "original": "The weather was cold, but the room felt warm.",
+    "edits": [],
+    "acceptable_sentences": [
+      "The weather was cold, but the room felt warm."
+    ]
+  },
+  {
+    "id": "S30",
+    "category": "clean",
+    "original": "They put their keys in the drawer.",
+    "edits": [],
+    "acceptable_sentences": [
+      "They put their keys in the drawer."
+    ]
+  },
+  {
+    "id": "S31",
+    "category": "clean",
+    "original": "Her work had a positive effect on the team.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Her work had a positive effect on the team."
+    ]
+  },
+  {
+    "id": "S32",
+    "category": "clean",
+    "original": "The staff will break for lunch at noon.",
+    "edits": [],
+    "acceptable_sentences": [
+      "The staff will break for lunch at noon."
+    ]
+  },
+  {
+    "id": "S33",
+    "category": "clean",
+    "original": "We accepted two offers and declined the third.",
+    "edits": [],
+    "acceptable_sentences": [
+      "We accepted two offers and declined the third."
+    ]
+  },
+  {
+    "id": "S34",
+    "category": "substitution",
+    "original": "The team will definately finish before noon.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 14,
+        "end": 24,
+        "original": "definately",
+        "acceptable": [
+          "definitely"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The team will definitely finish before noon."
+    ]
+  },
+  {
+    "id": "S35",
+    "category": "clean name and modern vocabulary",
+    "original": "Nadia emailed from home.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Nadia emailed from home."
+    ]
+  },
+  {
+    "id": "S36",
+    "category": "clean modern vocabulary",
+    "original": "Email me when the download finishes. I logged into the dashboard.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Email me when the download finishes. I logged into the dashboard."
+    ]
+  },
+  {
+    "id": "S37",
+    "category": "real-word",
+    "original": "We will meet at there office.",
+    "edits": [
+      {
+        "token_index": 4,
+        "start": 16,
+        "end": 21,
+        "original": "there",
+        "acceptable": [
+          "their"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We will meet at their office."
+    ]
+  },
+  {
+    "id": "S38",
+    "category": "case and multiple errors",
+    "original": "CHEK this. Please Verfiy the address.",
+    "edits": [
+      {
+        "token_index": 0,
+        "start": 0,
+        "end": 4,
+        "original": "CHEK",
+        "acceptable": [
+          "CHECK"
+        ]
+      },
+      {
+        "token_index": 3,
+        "start": 18,
+        "end": 24,
+        "original": "Verfiy",
+        "acceptable": [
+          "Verify"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "CHECK this. Please Verify the address."
+    ]
+  },
+  {
+    "id": "S39",
+    "category": "clean real-word contrast",
+    "original": "The pilot looked across the plain at dawn.",
+    "edits": [],
+    "acceptable_sentences": [
+      "The pilot looked across the plain at dawn."
+    ]
+  },
+  {
+    "id": "S40",
+    "category": "uncatalogued real-word",
+    "original": "The tailor will sow a button on the coat.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 16,
+        "end": 19,
+        "original": "sow",
+        "acceptable": [
+          "sew"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The tailor will sew a button on the coat."
+    ]
+  },
+  {
+    "id": "S41",
+    "category": "multiple edits in one word",
+    "original": "We need to recsomend an alternative.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 11,
+        "end": 20,
+        "original": "recsomend",
+        "acceptable": [
+          "recommend"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We need to recommend an alternative."
+    ]
+  },
+  {
+    "id": "S42",
+    "category": "clean acronym and modern vocabulary",
+    "original": "NATO oversees the project.",
+    "edits": [],
+    "acceptable_sentences": [
+      "NATO oversees the project."
+    ]
+  },
+  {
+    "id": "S43",
+    "category": "clean domain terms",
+    "original": "Our NASA colleagues use Docker and Git daily.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Our NASA colleagues use Docker and Git daily."
+    ]
+  },
+  {
+    "id": "S44",
+    "category": "clean real-word contrast",
+    "original": "Their plan is to meet there tomorrow.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Their plan is to meet there tomorrow."
+    ]
+  },
+  {
+    "id": "S45",
+    "category": "non-word and domain term",
+    "original": "The Kubernetes deployement failed overnight.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 15,
+        "end": 26,
+        "original": "deployement",
+        "acceptable": [
+          "deployment"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The Kubernetes deployment failed overnight."
+    ]
+  },
+  {
+    "id": "S46",
+    "category": "real-word",
+    "original": "I will meet you hear at noon.",
+    "edits": [
+      {
+        "token_index": 4,
+        "start": 16,
+        "end": 20,
+        "original": "hear",
+        "acceptable": [
+          "here"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "I will meet you here at noon."
+    ]
+  }
+]

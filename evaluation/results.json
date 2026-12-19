@@ -1,0 +1,3507 @@
+{
+  "spelling": {
+    "metrics": {
+      "dictionary_baseline": {
+        "true_positives": 25,
+        "false_positives": 1,
+        "false_negatives": 10,
+        "gold_errors": 35,
+        "corrected_errors": 23,
+        "clean_tokens": 266,
+        "clean_tokens_changed": 1,
+        "correct_sentences": 33,
+        "sentences": 46,
+        "correction_accuracy": 0.6571,
+        "false_correction_rate": 0.0038,
+        "sentence_correctness": 0.7174,
+        "precision": 0.9615,
+        "recall": 0.7143,
+        "f1": 0.8197
+      },
+      "contextual": {
+        "true_positives": 33,
+        "false_positives": 1,
+        "false_negatives": 2,
+        "gold_errors": 35,
+        "corrected_errors": 30,
+        "clean_tokens": 266,
+        "clean_tokens_changed": 0,
+        "correct_sentences": 41,
+        "sentences": 46,
+        "correction_accuracy": 0.8571,
+        "false_correction_rate": 0.0,
+        "sentence_correctness": 0.8913,
+        "precision": 0.9706,
+        "recall": 0.9429,
+        "f1": 0.9565
+      }
+    },
+    "cases": [
+      {
+        "id": "S01",
+        "category": "deletion",
+        "original": "Please send the documnt before Friday.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 16,
+            "end": 23,
+            "original": "documnt",
+            "acceptable": [
+              "document"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Please send the document before Friday."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Please send the document before Friday.",
+            "findings": [
+              {
+                "start": 16,
+                "end": 23,
+                "original": "documnt",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "document",
+                    "score": 2.64
+                  }
+                ],
+                "recommended": "document",
+                "reason": "'document' scores 2.64. Corpus count 13, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Please send the document before Friday.",
+            "findings": [
+              {
+                "start": 16,
+                "end": 23,
+                "original": "documnt",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "document",
+                    "score": 3.89
+                  }
+                ],
+                "recommended": "document",
+                "reason": "'document' scores 3.89. Corpus count 13, context evidence 2.70."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S02",
+        "category": "insertion",
+        "original": "Please review the resullt today.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 18,
+            "end": 25,
+            "original": "resullt",
+            "acceptable": [
+              "result"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Please review the result today."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Please review the result today.",
+            "findings": [
+              {
+                "start": 18,
+                "end": 25,
+                "original": "resullt",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "result",
+                    "score": 5.5
+                  }
+                ],
+                "recommended": "result",
+                "reason": "'result' scores 5.50. Corpus count 244, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Please review the result today.",
+            "findings": [
+              {
+                "start": 18,
+                "end": 25,
+                "original": "resullt",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "result",
+                    "score": 7.03
+                  }
+                ],
+                "recommended": "result",
+                "reason": "'result' scores 7.03. Corpus count 244, context evidence 4.56."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S03",
+        "category": "substitution",
+        "original": "The weathsr forecast predicts rain.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 4,
+            "end": 11,
+            "original": "weathsr",
+            "acceptable": [
+              "weather"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The weather forecast predicts rain."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The weather forecast predicts rain.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 11,
+                "original": "weathsr",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "weather",
+                    "score": 4.25
+                  }
+                ],
+                "recommended": "weather",
+                "reason": "'weather' scores 4.25. Corpus count 69, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "The weather forecast predicts rain.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 11,
+                "original": "weathsr",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "weather",
+                    "score": 11.45
+                  }
+                ],
+                "recommended": "weather",
+                "reason": "'weather' scores 11.45. Corpus count 69, context evidence 9.54."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S04",
+        "category": "transposition",
+        "original": "The custmoer called this morning.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 4,
+            "end": 12,
+            "original": "custmoer",
+            "acceptable": [
+              "customer"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The customer called this morning."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The customer called this morning.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 12,
+                "original": "custmoer",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "customer",
+                    "score": 3.33
+                  }
+                ],
+                "recommended": "customer",
+                "reason": "'customer' scores 3.33. Corpus count 27, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "The customer called this morning.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 12,
+                "original": "custmoer",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "customer",
+                    "score": 5.58
+                  }
+                ],
+                "recommended": "customer",
+                "reason": "'customer' scores 5.58. Corpus count 27, context evidence 4.08."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S05",
+        "category": "transposition",
+        "original": "She sent teh file to her manager.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 9,
+            "end": 12,
+            "original": "teh",
+            "acceptable": [
+              "the"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She sent the file to her manager."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "She sent the file to her manager.",
+            "findings": [
+              {
+                "start": 9,
+                "end": 12,
+                "original": "teh",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "the",
+                    "score": 11.16
+                  },
+                  {
+                    "text": "ten",
+                    "score": 5.11
+                  },
+                  {
+                    "text": "tea",
+                    "score": 3.4
+                  },
+                  {
+                    "text": "tsh",
+                    "score": 2.94
+                  },
+                  {
+                    "text": "eh",
+                    "score": 2.2
+                  }
+                ],
+                "recommended": "the",
+                "reason": "'the' scores 11.16, 6.05 above the runner-up. Corpus count 69971, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "She sent the file to her manager.",
+            "findings": [
+              {
+                "start": 9,
+                "end": 12,
+                "original": "teh",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "the",
+                    "score": 5.08
+                  },
+                  {
+                    "text": "ten",
+                    "score": 2.3
+                  },
+                  {
+                    "text": "tea",
+                    "score": 1.53
+                  },
+                  {
+                    "text": "tsh",
+                    "score": 1.32
+                  },
+                  {
+                    "text": "eh",
+                    "score": 0.99
+                  }
+                ],
+                "recommended": "the",
+                "reason": "'the' scores 5.08, 2.79 above the runner-up. Corpus count 69971, context evidence 0.06."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S06",
+        "category": "deletion",
+        "original": "We lost the conection during the call.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 12,
+            "end": 21,
+            "original": "conection",
+            "acceptable": [
+              "connection"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We lost the connection during the call."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We lost the connection during the call.",
+            "findings": [
+              {
+                "start": 12,
+                "end": 21,
+                "original": "conection",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "connection",
+                    "score": 4.25
+                  },
+                  {
+                    "text": "convection",
+                    "score": 1.1
+                  }
+                ],
+                "recommended": "connection",
+                "reason": "'connection' scores 4.25, 3.15 above the runner-up. Corpus count 69, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "We lost the connection during the call.",
+            "findings": [
+              {
+                "start": 12,
+                "end": 21,
+                "original": "conection",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "connection",
+                    "score": 3.87
+                  },
+                  {
+                    "text": "convection",
+                    "score": 0.49
+                  }
+                ],
+                "recommended": "connection",
+                "reason": "'connection' scores 3.87, 3.37 above the runner-up. Corpus count 69, context evidence 1.95."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S07",
+        "category": "insertion",
+        "original": "He printed the wrongg address.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 15,
+            "end": 21,
+            "original": "wrongg",
+            "acceptable": [
+              "wrong"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "He printed the wrong address."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "He printed the wrong address.",
+            "findings": [
+              {
+                "start": 15,
+                "end": 21,
+                "original": "wrongg",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "wrong",
+                    "score": 4.87
+                  },
+                  {
+                    "text": "wrongs",
+                    "score": 1.95
+                  }
+                ],
+                "recommended": "wrong",
+                "reason": "'wrong' scores 4.87, 2.92 above the runner-up. Corpus count 129, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "He printed the wrong address.",
+            "findings": [
+              {
+                "start": 15,
+                "end": 21,
+                "original": "wrongg",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "wrong",
+                    "score": 6.14
+                  },
+                  {
+                    "text": "wrongs",
+                    "score": 0.88
+                  }
+                ],
+                "recommended": "wrong",
+                "reason": "'wrong' scores 6.14, 5.26 above the runner-up. Corpus count 129, context evidence 3.95."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S08",
+        "category": "substitution",
+        "original": "Call the ofgice before noon.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 9,
+            "end": 15,
+            "original": "ofgice",
+            "acceptable": [
+              "office"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Call the office before noon."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Call the office before noon.",
+            "findings": [
+              {
+                "start": 9,
+                "end": 15,
+                "original": "ofgice",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "office",
+                    "score": 5.55
+                  }
+                ],
+                "recommended": "office",
+                "reason": "'office' scores 5.55. Corpus count 255, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Call the office before noon.",
+            "findings": [
+              {
+                "start": 9,
+                "end": 15,
+                "original": "ofgice",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "office",
+                    "score": 6.7
+                  }
+                ],
+                "recommended": "office",
+                "reason": "'office' scores 6.70. Corpus count 255, context evidence 4.21."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S09",
+        "category": "real-word",
+        "original": "We worked form home on Monday.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 10,
+            "end": 14,
+            "original": "form",
+            "acceptable": [
+              "from"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We worked from home on Monday."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We worked form home on Monday.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "We worked from home on Monday.",
+            "findings": [
+              {
+                "start": 10,
+                "end": 14,
+                "original": "form",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "from",
+                    "score": 10.64
+                  }
+                ],
+                "recommended": "from",
+                "reason": "'from' scores 10.64. Corpus count 4370, context evidence 6.87. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S10",
+        "category": "real-word",
+        "original": "They asked whether to repair the break pads.",
+        "edits": [
+          {
+            "token_index": 6,
+            "start": 33,
+            "end": 38,
+            "original": "break",
+            "acceptable": [
+              "brake"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They asked whether to repair the brake pads."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "They asked whether to repair the break pads.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "They asked whether to repair the brake pads.",
+            "findings": [
+              {
+                "start": 33,
+                "end": 38,
+                "original": "break",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "brake",
+                    "score": 6.49
+                  }
+                ],
+                "recommended": "brake",
+                "reason": "'brake' scores 6.49. Corpus count 2, context evidence 6.00. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S11",
+        "category": "real-word",
+        "original": "The policy may effect productivity.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 15,
+            "end": 21,
+            "original": "effect",
+            "acceptable": [
+              "affect"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The policy may affect productivity."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The policy may effect productivity.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The policy may affect productivity.",
+            "findings": [
+              {
+                "start": 15,
+                "end": 21,
+                "original": "effect",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "affect",
+                    "score": 7.61
+                  }
+                ],
+                "recommended": "affect",
+                "reason": "'affect' scores 7.61. Corpus count 35, context evidence 6.00. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S12",
+        "category": "real-word",
+        "original": "Please wait hear while I fetch the forms.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 12,
+            "end": 16,
+            "original": "hear",
+            "acceptable": [
+              "here"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Please wait here while I fetch the forms."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Please wait hear while I fetch the forms.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Please wait here while I fetch the forms.",
+            "findings": [
+              {
+                "start": 12,
+                "end": 16,
+                "original": "hear",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "here",
+                    "score": 9.75
+                  }
+                ],
+                "recommended": "here",
+                "reason": "'here' scores 9.75. Corpus count 750, context evidence 6.77. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S13",
+        "category": "real-word",
+        "original": "Her bag had a lose strap.",
+        "edits": [
+          {
+            "token_index": 4,
+            "start": 14,
+            "end": 18,
+            "original": "lose",
+            "acceptable": [
+              "loose"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Her bag had a loose strap."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Her bag had a lose strap.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Her bag had a loose strap.",
+            "findings": [
+              {
+                "start": 14,
+                "end": 18,
+                "original": "lose",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "loose",
+                    "score": 5.06
+                  }
+                ],
+                "recommended": "loose",
+                "reason": "'loose' scores 5.06. Corpus count 53, context evidence 3.27. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S14",
+        "category": "real-word",
+        "original": "The meal was to expensive.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 13,
+            "end": 15,
+            "original": "to",
+            "acceptable": [
+              "too"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The meal was too expensive."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The meal was to expensive.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The meal was too expensive.",
+            "findings": [
+              {
+                "start": 13,
+                "end": 15,
+                "original": "to",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "too",
+                    "score": 11.82
+                  },
+                  {
+                    "text": "two",
+                    "score": 3.87
+                  }
+                ],
+                "recommended": "too",
+                "reason": "'too' scores 11.82, 7.95 above the runner-up. Corpus count 834, context evidence 8.79. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S15",
+        "category": "real-word",
+        "original": "The pilot left the plain at noon.",
+        "edits": [
+          {
+            "token_index": 4,
+            "start": 19,
+            "end": 24,
+            "original": "plain",
+            "acceptable": [
+              "plane"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The pilot left the plane at noon."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The pilot left the plain at noon.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The pilot left the plane at noon.",
+            "findings": [
+              {
+                "start": 19,
+                "end": 24,
+                "original": "plain",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "plane",
+                    "score": 9.73
+                  }
+                ],
+                "recommended": "plane",
+                "reason": "'plane' scores 9.73. Corpus count 114, context evidence 7.59. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S16",
+        "category": "multiple",
+        "original": "Fix the brokn cable and restert the server.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 8,
+            "end": 13,
+            "original": "brokn",
+            "acceptable": [
+              "broken"
+            ]
+          },
+          {
+            "token_index": 5,
+            "start": 24,
+            "end": 31,
+            "original": "restert",
+            "acceptable": [
+              "restart"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Fix the broken cable and restart the server."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Fix the brown cable and restart the server.",
+            "findings": [
+              {
+                "start": 8,
+                "end": 13,
+                "original": "brokn",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "brown",
+                    "score": 5.18
+                  },
+                  {
+                    "text": "broke",
+                    "score": 4.29
+                  },
+                  {
+                    "text": "broken",
+                    "score": 4.16
+                  },
+                  {
+                    "text": "broun",
+                    "score": 1.39
+                  },
+                  {
+                    "text": "brok",
+                    "score": 0.69
+                  }
+                ],
+                "recommended": "brown",
+                "reason": "'brown' scores 5.18, 0.89 above the runner-up. Corpus count 176, context evidence 0.00."
+              },
+              {
+                "start": 24,
+                "end": 31,
+                "original": "restert",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "restart",
+                    "score": 2.83
+                  }
+                ],
+                "recommended": "restart",
+                "reason": "'restart' scores 2.83. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Fix the broken cable and restart the server.",
+            "findings": [
+              {
+                "start": 8,
+                "end": 13,
+                "original": "brokn",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "broken",
+                    "score": 10.88
+                  },
+                  {
+                    "text": "brown",
+                    "score": 5.63
+                  },
+                  {
+                    "text": "broke",
+                    "score": 1.93
+                  },
+                  {
+                    "text": "broun",
+                    "score": 0.62
+                  },
+                  {
+                    "text": "brok",
+                    "score": 0.31
+                  }
+                ],
+                "recommended": "broken",
+                "reason": "'broken' scores 10.88, 5.25 above the runner-up. Corpus count 63, context evidence 9.01."
+              },
+              {
+                "start": 24,
+                "end": 31,
+                "original": "restert",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "restart",
+                    "score": 1.27
+                  }
+                ],
+                "recommended": "restart",
+                "reason": "'restart' scores 1.27. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S17",
+        "category": "multiple",
+        "original": "Please attaach the invioce to your reply.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 7,
+            "end": 14,
+            "original": "attaach",
+            "acceptable": [
+              "attach"
+            ]
+          },
+          {
+            "token_index": 3,
+            "start": 19,
+            "end": 26,
+            "original": "invioce",
+            "acceptable": [
+              "invoice"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Please attach the invoice to your reply."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Please attach the invoice to your reply.",
+            "findings": [
+              {
+                "start": 7,
+                "end": 14,
+                "original": "attaach",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "attach",
+                    "score": 2.71
+                  }
+                ],
+                "recommended": "attach",
+                "reason": "'attach' scores 2.71. Corpus count 14, context evidence 0.00."
+              },
+              {
+                "start": 19,
+                "end": 26,
+                "original": "invioce",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "invoice",
+                    "score": 2.83
+                  }
+                ],
+                "recommended": "invoice",
+                "reason": "'invoice' scores 2.83. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Please attach the invoice to your reply.",
+            "findings": [
+              {
+                "start": 7,
+                "end": 14,
+                "original": "attaach",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "attach",
+                    "score": 3.9
+                  }
+                ],
+                "recommended": "attach",
+                "reason": "'attach' scores 3.90. Corpus count 14, context evidence 2.68."
+              },
+              {
+                "start": 19,
+                "end": 26,
+                "original": "invioce",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "invoice",
+                    "score": 1.27
+                  }
+                ],
+                "recommended": "invoice",
+                "reason": "'invoice' scores 1.27. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S18",
+        "category": "multiple",
+        "original": "The meting was cancalled this morning.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 4,
+            "end": 10,
+            "original": "meting",
+            "acceptable": [
+              "meeting"
+            ]
+          },
+          {
+            "token_index": 3,
+            "start": 15,
+            "end": 24,
+            "original": "cancalled",
+            "acceptable": [
+              "cancelled",
+              "canceled"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The meeting was cancelled this morning.",
+          "The meeting was canceled this morning."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The meeting was cancelled this morning.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 10,
+                "original": "meting",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "meeting",
+                    "score": 5.08
+                  },
+                  {
+                    "text": "melting",
+                    "score": 3.14
+                  },
+                  {
+                    "text": "mating",
+                    "score": 2.2
+                  }
+                ],
+                "recommended": "meeting",
+                "reason": "'meeting' scores 5.08, 1.94 above the runner-up. Corpus count 159, context evidence 0.00."
+              },
+              {
+                "start": 15,
+                "end": 24,
+                "original": "cancalled",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "cancelled",
+                    "score": 0.69
+                  }
+                ],
+                "recommended": "cancelled",
+                "reason": "'cancelled' scores 0.69. Corpus count 1, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "The meeting was cancalled this morning.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 10,
+                "original": "meting",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "meeting",
+                    "score": 8.57
+                  },
+                  {
+                    "text": "melting",
+                    "score": 5.13
+                  },
+                  {
+                    "text": "mating",
+                    "score": 3.81
+                  }
+                ],
+                "recommended": "meeting",
+                "reason": "'meeting' scores 8.57, 3.43 above the runner-up. Corpus count 159, context evidence 6.28."
+              },
+              {
+                "start": 15,
+                "end": 24,
+                "original": "cancalled",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "cancelled",
+                    "score": 0.31
+                  }
+                ],
+                "recommended": null,
+                "reason": "'cancelled' scores 0.31. Corpus count 1, context evidence 0.00. Evidence is weak, so the original is kept by default."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S19",
+        "category": "multiple",
+        "original": "They entered the incorect pasword.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 17,
+            "end": 25,
+            "original": "incorect",
+            "acceptable": [
+              "incorrect"
+            ]
+          },
+          {
+            "token_index": 4,
+            "start": 26,
+            "end": 33,
+            "original": "pasword",
+            "acceptable": [
+              "password"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They entered the incorrect password."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "They entered the incorrect password.",
+            "findings": [
+              {
+                "start": 17,
+                "end": 25,
+                "original": "incorect",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "incorrect",
+                    "score": 1.79
+                  }
+                ],
+                "recommended": "incorrect",
+                "reason": "'incorrect' scores 1.79. Corpus count 5, context evidence 0.00."
+              },
+              {
+                "start": 26,
+                "end": 33,
+                "original": "pasword",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "password",
+                    "score": 2.83
+                  }
+                ],
+                "recommended": "password",
+                "reason": "'password' scores 2.83. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "They entered the incorrect password.",
+            "findings": [
+              {
+                "start": 17,
+                "end": 25,
+                "original": "incorect",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "incorrect",
+                    "score": 0.81
+                  }
+                ],
+                "recommended": "incorrect",
+                "reason": "'incorrect' scores 0.81. Corpus count 5, context evidence 0.00."
+              },
+              {
+                "start": 26,
+                "end": 33,
+                "original": "pasword",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "password",
+                    "score": 1.27
+                  }
+                ],
+                "recommended": "password",
+                "reason": "'password' scores 1.27. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S20",
+        "category": "ambiguous",
+        "original": "They ordered the cak.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 17,
+            "end": 20,
+            "original": "cak",
+            "acceptable": [
+              "cake",
+              "cap",
+              "car"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They ordered the cake.",
+          "They ordered the cap.",
+          "They ordered the car."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "They ordered the can.",
+            "findings": [
+              {
+                "start": 17,
+                "end": 20,
+                "original": "cak",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "can",
+                    "score": 7.48
+                  },
+                  {
+                    "text": "car",
+                    "score": 5.62
+                  },
+                  {
+                    "text": "cap",
+                    "score": 3.33
+                  },
+                  {
+                    "text": "cat",
+                    "score": 3.18
+                  },
+                  {
+                    "text": "oak",
+                    "score": 2.77
+                  }
+                ],
+                "recommended": "can",
+                "reason": "'can' scores 7.48, 1.86 above the runner-up. Corpus count 1772, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "They ordered the cak.",
+            "findings": [
+              {
+                "start": 17,
+                "end": 20,
+                "original": "cak",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "car",
+                    "score": 7.04
+                  },
+                  {
+                    "text": "cat",
+                    "score": 5.13
+                  },
+                  {
+                    "text": "cap",
+                    "score": 4.81
+                  },
+                  {
+                    "text": "cake",
+                    "score": 4.55
+                  },
+                  {
+                    "text": "oak",
+                    "score": 4.29
+                  }
+                ],
+                "recommended": null,
+                "reason": "'car' scores 7.04, 1.90 above the runner-up. Corpus count 274, context evidence 4.51. Evidence is weak, so the original is kept by default."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S21",
+        "category": "ambiguous",
+        "original": "We need another coty on the map.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 16,
+            "end": 20,
+            "original": "coty",
+            "acceptable": [
+              "city",
+              "county"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We need another city on the map.",
+          "We need another county on the map."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We need another city on the map.",
+            "findings": [
+              {
+                "start": 16,
+                "end": 20,
+                "original": "coty",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "city",
+                    "score": 5.98
+                  },
+                  {
+                    "text": "copy",
+                    "score": 3.66
+                  },
+                  {
+                    "text": "coy",
+                    "score": 1.61
+                  },
+                  {
+                    "text": "cody",
+                    "score": 0.69
+                  },
+                  {
+                    "text": "cosy",
+                    "score": 0.69
+                  }
+                ],
+                "recommended": "city",
+                "reason": "'city' scores 5.98, 2.31 above the runner-up. Corpus count 393, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "We need another city on the map.",
+            "findings": [
+              {
+                "start": 16,
+                "end": 20,
+                "original": "coty",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "city",
+                    "score": 2.69
+                  },
+                  {
+                    "text": "copy",
+                    "score": 1.65
+                  },
+                  {
+                    "text": "coy",
+                    "score": 0.72
+                  },
+                  {
+                    "text": "cody",
+                    "score": 0.31
+                  },
+                  {
+                    "text": "cosy",
+                    "score": 0.31
+                  }
+                ],
+                "recommended": "city",
+                "reason": "'city' scores 2.69, 1.04 above the runner-up. Corpus count 393, context evidence 0.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S22",
+        "category": "ambiguous",
+        "original": "I found the batery beside the door.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 12,
+            "end": 18,
+            "original": "batery",
+            "acceptable": [
+              "battery"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "I found the battery beside the door."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "I found the battery beside the door.",
+            "findings": [
+              {
+                "start": 12,
+                "end": 18,
+                "original": "batery",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "battery",
+                    "score": 2.94
+                  },
+                  {
+                    "text": "watery",
+                    "score": 1.39
+                  },
+                  {
+                    "text": "bakery",
+                    "score": 1.1
+                  }
+                ],
+                "recommended": "battery",
+                "reason": "'battery' scores 2.94, 1.56 above the runner-up. Corpus count 18, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "I found the battery beside the door.",
+            "findings": [
+              {
+                "start": 12,
+                "end": 18,
+                "original": "batery",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "battery",
+                    "score": 4.58
+                  },
+                  {
+                    "text": "watery",
+                    "score": 0.62
+                  },
+                  {
+                    "text": "bakery",
+                    "score": 0.49
+                  }
+                ],
+                "recommended": "battery",
+                "reason": "'battery' scores 4.58, 3.96 above the runner-up. Corpus count 18, context evidence 3.26."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S23",
+        "category": "domain and proper noun",
+        "original": "Ada tested the Flask app on Kubernetes.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Ada tested the Flask app on Kubernetes."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Ada tested the Flask app on Kubernetes.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Ada tested the Flask app on Kubernetes.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S24",
+        "category": "domain and proper noun",
+        "original": "The API returns JSON over HTTPS.",
+        "edits": [],
+        "acceptable_sentences": [
+          "The API returns JSON over HTTPS."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The API returns JSON over HTTPS.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The API returns JSON over HTTPS.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S25",
+        "category": "domain and proper noun",
+        "original": "Kubernetes handles the microservices.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Kubernetes handles the microservices."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Kubernetes handles the microservices.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Kubernetes handles the microservices.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S26",
+        "category": "domain and proper noun",
+        "original": "Quinleigh joined the call from Seattle.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Quinleigh joined the call from Seattle."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Quinleigh joined the call from Seattle.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Quinleigh joined the call from Seattle.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S27",
+        "category": "domain and proper noun",
+        "original": "Please uplaod the code to GitHub.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 7,
+            "end": 13,
+            "original": "uplaod",
+            "acceptable": [
+              "upload"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Please upload the code to GitHub."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Please upload the code to GitHub.",
+            "findings": [
+              {
+                "start": 7,
+                "end": 13,
+                "original": "uplaod",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "upload",
+                    "score": 2.83
+                  },
+                  {
+                    "text": "upland",
+                    "score": 1.1
+                  }
+                ],
+                "recommended": "upload",
+                "reason": "'upload' scores 2.83, 1.73 above the runner-up. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Please upload the code to GitHub.",
+            "findings": [
+              {
+                "start": 7,
+                "end": 13,
+                "original": "uplaod",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "upload",
+                    "score": 1.27
+                  },
+                  {
+                    "text": "upland",
+                    "score": 0.49
+                  }
+                ],
+                "recommended": "upload",
+                "reason": "'upload' scores 1.27, 0.78 above the runner-up. Corpus count 0, context evidence 0.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S28",
+        "category": "clean",
+        "original": "We should confirm the date before sending the notice.",
+        "edits": [],
+        "acceptable_sentences": [
+          "We should confirm the date before sending the notice."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We should confirm the date before sending the notice.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "We should confirm the date before sending the notice.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S29",
+        "category": "clean",
+        "original": "The weather was cold, but the room felt warm.",
+        "edits": [],
+        "acceptable_sentences": [
+          "The weather was cold, but the room felt warm."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The weather was cold, but the room felt warm.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The weather was cold, but the room felt warm.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S30",
+        "category": "clean",
+        "original": "They put their keys in the drawer.",
+        "edits": [],
+        "acceptable_sentences": [
+          "They put their keys in the drawer."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "They put their keys in the drawer.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "They put their keys in the drawer.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S31",
+        "category": "clean",
+        "original": "Her work had a positive effect on the team.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Her work had a positive effect on the team."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Her work had a positive effect on the team.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Her work had a positive effect on the team.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S32",
+        "category": "clean",
+        "original": "The staff will break for lunch at noon.",
+        "edits": [],
+        "acceptable_sentences": [
+          "The staff will break for lunch at noon."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The staff will break for lunch at noon.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The staff will break for lunch at noon.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S33",
+        "category": "clean",
+        "original": "We accepted two offers and declined the third.",
+        "edits": [],
+        "acceptable_sentences": [
+          "We accepted two offers and declined the third."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We accepted two offers and declined the third.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "We accepted two offers and declined the third.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S34",
+        "category": "substitution",
+        "original": "The team will definately finish before noon.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 14,
+            "end": 24,
+            "original": "definately",
+            "acceptable": [
+              "definitely"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The team will definitely finish before noon."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The team will definitely finish before noon.",
+            "findings": [
+              {
+                "start": 14,
+                "end": 24,
+                "original": "definately",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "definitely",
+                    "score": 3.09
+                  }
+                ],
+                "recommended": "definitely",
+                "reason": "'definitely' scores 3.09. Corpus count 21, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "The team will definitely finish before noon.",
+            "findings": [
+              {
+                "start": 14,
+                "end": 24,
+                "original": "definately",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "definitely",
+                    "score": 1.39
+                  }
+                ],
+                "recommended": "definitely",
+                "reason": "'definitely' scores 1.39. Corpus count 21, context evidence 0.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S35",
+        "category": "clean name and modern vocabulary",
+        "original": "Nadia emailed from home.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Nadia emailed from home."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Nadia emailed from home.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Nadia emailed from home.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S36",
+        "category": "clean modern vocabulary",
+        "original": "Email me when the download finishes. I logged into the dashboard.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Email me when the download finishes. I logged into the dashboard."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Email me when the download finishes. I logged into the dashboard.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Email me when the download finishes. I logged into the dashboard.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S37",
+        "category": "real-word",
+        "original": "We will meet at there office.",
+        "edits": [
+          {
+            "token_index": 4,
+            "start": 16,
+            "end": 21,
+            "original": "there",
+            "acceptable": [
+              "their"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We will meet at their office."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We will meet at there office.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "We will meet at their office.",
+            "findings": [
+              {
+                "start": 16,
+                "end": 21,
+                "original": "there",
+                "kind": "Context",
+                "alternatives": [
+                  {
+                    "text": "their",
+                    "score": 11.09
+                  },
+                  {
+                    "text": "they're",
+                    "score": 1.89
+                  }
+                ],
+                "recommended": "their",
+                "reason": "'their' scores 11.09, 9.21 above the runner-up. Corpus count 2669, context evidence 7.54. The written word is valid, but this alternative fits its neighbors better."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S38",
+        "category": "case and multiple errors",
+        "original": "CHEK this. Please Verfiy the address.",
+        "edits": [
+          {
+            "token_index": 0,
+            "start": 0,
+            "end": 4,
+            "original": "CHEK",
+            "acceptable": [
+              "CHECK"
+            ]
+          },
+          {
+            "token_index": 3,
+            "start": 18,
+            "end": 24,
+            "original": "Verfiy",
+            "acceptable": [
+              "Verify"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "CHECK this. Please Verify the address."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "CHECK this. Please Verify the address.",
+            "findings": [
+              {
+                "start": 0,
+                "end": 4,
+                "original": "CHEK",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "CHECK",
+                    "score": 4.49
+                  },
+                  {
+                    "text": "CHEEK",
+                    "score": 3.04
+                  },
+                  {
+                    "text": "CHEF",
+                    "score": 2.3
+                  },
+                  {
+                    "text": "CHEN",
+                    "score": 1.39
+                  },
+                  {
+                    "text": "CHEW",
+                    "score": 1.1
+                  }
+                ],
+                "recommended": "CHECK",
+                "reason": "'CHECK' scores 4.49, 1.44 above the runner-up. Corpus count 88, context evidence 0.00."
+              },
+              {
+                "start": 18,
+                "end": 24,
+                "original": "Verfiy",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "Verify",
+                    "score": 1.79
+                  }
+                ],
+                "recommended": "Verify",
+                "reason": "'Verify' scores 1.79. Corpus count 5, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "CHECK this. Please Verify the address.",
+            "findings": [
+              {
+                "start": 0,
+                "end": 4,
+                "original": "CHEK",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "CHECK",
+                    "score": 8.02
+                  },
+                  {
+                    "text": "CHEEK",
+                    "score": 1.37
+                  },
+                  {
+                    "text": "CHEF",
+                    "score": 1.04
+                  },
+                  {
+                    "text": "CHEN",
+                    "score": 0.62
+                  },
+                  {
+                    "text": "CHEW",
+                    "score": 0.49
+                  }
+                ],
+                "recommended": "CHECK",
+                "reason": "'CHECK' scores 8.02, 6.65 above the runner-up. Corpus count 88, context evidence 6.00."
+              },
+              {
+                "start": 18,
+                "end": 24,
+                "original": "Verfiy",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "Verify",
+                    "score": 6.81
+                  }
+                ],
+                "recommended": "Verify",
+                "reason": "'Verify' scores 6.81. Corpus count 5, context evidence 6.00."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S39",
+        "category": "clean real-word contrast",
+        "original": "The pilot looked across the plain at dawn.",
+        "edits": [],
+        "acceptable_sentences": [
+          "The pilot looked across the plain at dawn."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The pilot looked across the plain at dawn.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The pilot looked across the plain at dawn.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S40",
+        "category": "uncatalogued real-word",
+        "original": "The tailor will sow a button on the coat.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 16,
+            "end": 19,
+            "original": "sow",
+            "acceptable": [
+              "sew"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The tailor will sew a button on the coat."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The tailor will sow a button on the coat.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "The tailor will sow a button on the coat.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S41",
+        "category": "multiple edits in one word",
+        "original": "We need to recsomend an alternative.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 11,
+            "end": 20,
+            "original": "recsomend",
+            "acceptable": [
+              "recommend"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We need to recommend an alternative."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "We need to recommend an alternative.",
+            "findings": [
+              {
+                "start": 11,
+                "end": 20,
+                "original": "recsomend",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "recommend",
+                    "score": 3.26
+                  }
+                ],
+                "recommended": "recommend",
+                "reason": "'recommend' scores 3.26. Corpus count 25, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "We need to recommend an alternative.",
+            "findings": [
+              {
+                "start": 11,
+                "end": 20,
+                "original": "recsomend",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "recommend",
+                    "score": 4.32
+                  }
+                ],
+                "recommended": "recommend",
+                "reason": "'recommend' scores 4.32. Corpus count 25, context evidence 2.85."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S42",
+        "category": "clean acronym and modern vocabulary",
+        "original": "NATO oversees the project.",
+        "edits": [],
+        "acceptable_sentences": [
+          "NATO oversees the project."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "NATO oversees the project.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "NATO oversees the project.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S43",
+        "category": "clean domain terms",
+        "original": "Our NASA colleagues use Docker and Git daily.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Our NASA colleagues use Docker and Git daily."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Our NARA colleagues use Docker and Git daily.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 8,
+                "original": "NASA",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "NARA",
+                    "score": 1.95
+                  },
+                  {
+                    "text": "VASA",
+                    "score": 1.39
+                  },
+                  {
+                    "text": "NASAL",
+                    "score": 1.1
+                  },
+                  {
+                    "text": "RASA",
+                    "score": 1.1
+                  }
+                ],
+                "recommended": "NARA",
+                "reason": "'NARA' scores 1.95, 0.56 above the runner-up. Corpus count 6, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "Our NASA colleagues use Docker and Git daily.",
+            "findings": [
+              {
+                "start": 4,
+                "end": 8,
+                "original": "NASA",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "NARA",
+                    "score": 0.88
+                  },
+                  {
+                    "text": "VASA",
+                    "score": 0.62
+                  },
+                  {
+                    "text": "NASAL",
+                    "score": 0.49
+                  },
+                  {
+                    "text": "RASA",
+                    "score": 0.49
+                  }
+                ],
+                "recommended": null,
+                "reason": "'NARA' scores 0.88, 0.25 above the runner-up. Corpus count 6, context evidence 0.00. Evidence is weak, so the original is kept by default."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S44",
+        "category": "clean real-word contrast",
+        "original": "Their plan is to meet there tomorrow.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Their plan is to meet there tomorrow."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "Their plan is to meet there tomorrow.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "Their plan is to meet there tomorrow.",
+            "findings": []
+          }
+        }
+      },
+      {
+        "id": "S45",
+        "category": "non-word and domain term",
+        "original": "The Kubernetes deployement failed overnight.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 15,
+            "end": 26,
+            "original": "deployement",
+            "acceptable": [
+              "deployment"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The Kubernetes deployment failed overnight."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "The Kubernetes deployment failed overnight.",
+            "findings": [
+              {
+                "start": 15,
+                "end": 26,
+                "original": "deployement",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "deployment",
+                    "score": 0.69
+                  }
+                ],
+                "recommended": "deployment",
+                "reason": "'deployment' scores 0.69. Corpus count 1, context evidence 0.00."
+              }
+            ]
+          },
+          "contextual": {
+            "corrected": "The Kubernetes deployement failed overnight.",
+            "findings": [
+              {
+                "start": 15,
+                "end": 26,
+                "original": "deployement",
+                "kind": "Spelling",
+                "alternatives": [
+                  {
+                    "text": "deployment",
+                    "score": 0.31
+                  }
+                ],
+                "recommended": null,
+                "reason": "'deployment' scores 0.31. Corpus count 1, context evidence 0.00. Evidence is weak, so the original is kept by default."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "S46",
+        "category": "real-word",
+        "original": "I will meet you hear at noon.",
+        "edits": [
+          {
+            "token_index": 4,
+            "start": 16,
+            "end": 20,
+            "original": "hear",
+            "acceptable": [
+              "here"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "I will meet you here at noon."
+        ],
+        "methods": {
+          "dictionary_baseline": {
+            "corrected": "I will meet you hear at noon.",
+            "findings": []
+          },
+          "contextual": {
+            "corrected": "I will meet you hear at noon.",
+            "findings": []
+          }
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "metrics": {
+      "spelling_only": {
+        "gold_errors": 28,
+        "corrected_errors": 8,
+        "clean_tokens": 193,
+        "clean_tokens_changed": 0,
+        "correct_sentences": 16,
+        "sentences": 34,
+        "correction_accuracy": 0.2857,
+        "false_correction_rate": 0.0,
+        "sentence_correctness": 0.4706
+      },
+      "spell_then_grammar": {
+        "gold_errors": 28,
+        "corrected_errors": 19,
+        "clean_tokens": 193,
+        "clean_tokens_changed": 0,
+        "correct_sentences": 26,
+        "sentences": 34,
+        "correction_accuracy": 0.6786,
+        "false_correction_rate": 0.0,
+        "sentence_correctness": 0.7647
+      },
+      "grammar_then_spell": {
+        "gold_errors": 28,
+        "corrected_errors": 15,
+        "clean_tokens": 193,
+        "clean_tokens_changed": 0,
+        "correct_sentences": 22,
+        "sentences": 34,
+        "correction_accuracy": 0.5357,
+        "false_correction_rate": 0.0,
+        "sentence_correctness": 0.6471
+      }
+    },
+    "cases": [
+      {
+        "id": "G01",
+        "category": "spelling only",
+        "original": "Please check the calender before noon.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 17,
+            "end": 25,
+            "original": "calender",
+            "acceptable": [
+              "calendar"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Please check the calendar before noon."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Please check the calendar before noon.",
+            "final": "Please check the calendar before noon."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Please check the calender before noon.",
+            "final": "Please check the calendar before noon."
+          },
+          "spelling_only": {
+            "intermediate": "Please check the calender before noon.",
+            "final": "Please check the calendar before noon."
+          }
+        }
+      },
+      {
+        "id": "G02",
+        "category": "spelling only",
+        "original": "She lost the receeipt after lunch.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 13,
+            "end": 21,
+            "original": "receeipt",
+            "acceptable": [
+              "receipt"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She lost the receipt after lunch."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She lost the receipt after lunch.",
+            "final": "She lost the receipt after lunch."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She lost the receeipt after lunch.",
+            "final": "She lost the receipt after lunch."
+          },
+          "spelling_only": {
+            "intermediate": "She lost the receeipt after lunch.",
+            "final": "She lost the receipt after lunch."
+          }
+        }
+      },
+      {
+        "id": "G03",
+        "category": "agreement",
+        "original": "They is ready for the inspection.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 5,
+            "end": 7,
+            "original": "is",
+            "acceptable": [
+              "are"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They are ready for the inspection."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "They is ready for the inspection.",
+            "final": "They are ready for the inspection."
+          },
+          "grammar_then_spell": {
+            "intermediate": "They are ready for the inspection.",
+            "final": "They are ready for the inspection."
+          },
+          "spelling_only": {
+            "intermediate": "They is ready for the inspection.",
+            "final": "They is ready for the inspection."
+          }
+        }
+      },
+      {
+        "id": "G04",
+        "category": "agreement",
+        "original": "She have the key in her pocket.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 4,
+            "end": 8,
+            "original": "have",
+            "acceptable": [
+              "has"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She has the key in her pocket."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She have the key in her pocket.",
+            "final": "She has the key in her pocket."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She has the key in her pocket.",
+            "final": "She has the key in her pocket."
+          },
+          "spelling_only": {
+            "intermediate": "She have the key in her pocket.",
+            "final": "She have the key in her pocket."
+          }
+        }
+      },
+      {
+        "id": "G05",
+        "category": "article",
+        "original": "I waited a hour for the bus.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 9,
+            "end": 10,
+            "original": "a",
+            "acceptable": [
+              "an"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "I waited an hour for the bus."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "I waited a hour for the bus.",
+            "final": "I waited an hour for the bus."
+          },
+          "grammar_then_spell": {
+            "intermediate": "I waited an hour for the bus.",
+            "final": "I waited an hour for the bus."
+          },
+          "spelling_only": {
+            "intermediate": "I waited a hour for the bus.",
+            "final": "I waited a hour for the bus."
+          }
+        }
+      },
+      {
+        "id": "G06",
+        "category": "article",
+        "original": "We need an new plan by Friday.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 8,
+            "end": 10,
+            "original": "an",
+            "acceptable": [
+              "a"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We need a new plan by Friday."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "We need an new plan by Friday.",
+            "final": "We need a new plan by Friday."
+          },
+          "grammar_then_spell": {
+            "intermediate": "We need a new plan by Friday.",
+            "final": "We need a new plan by Friday."
+          },
+          "spelling_only": {
+            "intermediate": "We need an new plan by Friday.",
+            "final": "We need an new plan by Friday."
+          }
+        }
+      },
+      {
+        "id": "G07",
+        "category": "preposition",
+        "original": "The train arrived to the station at dusk.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 18,
+            "end": 20,
+            "original": "to",
+            "acceptable": [
+              "at"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The train arrived at the station at dusk."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "The train arrived to the station at dusk.",
+            "final": "The train arrived to the station at dusk."
+          },
+          "grammar_then_spell": {
+            "intermediate": "The train arrived to the station at dusk.",
+            "final": "The train arrived to the station at dusk."
+          },
+          "spelling_only": {
+            "intermediate": "The train arrived to the station at dusk.",
+            "final": "The train arrived to the station at dusk."
+          }
+        }
+      },
+      {
+        "id": "G08",
+        "category": "word form",
+        "original": "The film was believe.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 13,
+            "end": 20,
+            "original": "believe",
+            "acceptable": [
+              "believable"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The film was believable."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "The film was believe.",
+            "final": "The film was believe."
+          },
+          "grammar_then_spell": {
+            "intermediate": "The film was believe.",
+            "final": "The film was believe."
+          },
+          "spelling_only": {
+            "intermediate": "The film was believe.",
+            "final": "The film was believe."
+          }
+        }
+      },
+      {
+        "id": "G09",
+        "category": "spelling and article",
+        "original": "I packed a urgnt message for the courier.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 9,
+            "end": 10,
+            "original": "a",
+            "acceptable": [
+              "an"
+            ]
+          },
+          {
+            "token_index": 3,
+            "start": 11,
+            "end": 16,
+            "original": "urgnt",
+            "acceptable": [
+              "urgent"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "I packed an urgent message for the courier."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "I packed a urgent message for the courier.",
+            "final": "I packed an urgent message for the courier."
+          },
+          "grammar_then_spell": {
+            "intermediate": "I packed a urgnt message for the courier.",
+            "final": "I packed a urgent message for the courier."
+          },
+          "spelling_only": {
+            "intermediate": "I packed a urgnt message for the courier.",
+            "final": "I packed a urgent message for the courier."
+          }
+        }
+      },
+      {
+        "id": "G10",
+        "category": "spelling and article",
+        "original": "She bought an unniform for work.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 11,
+            "end": 13,
+            "original": "an",
+            "acceptable": [
+              "a"
+            ]
+          },
+          {
+            "token_index": 3,
+            "start": 14,
+            "end": 22,
+            "original": "unniform",
+            "acceptable": [
+              "uniform"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She bought a uniform for work."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She bought an uniform for work.",
+            "final": "She bought a uniform for work."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She bought an unniform for work.",
+            "final": "She bought an uniform for work."
+          },
+          "spelling_only": {
+            "intermediate": "She bought an unniform for work.",
+            "final": "She bought an uniform for work."
+          }
+        }
+      },
+      {
+        "id": "G11",
+        "category": "spelling and article",
+        "original": "We need a usabl plan before Monday.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 10,
+            "end": 15,
+            "original": "usabl",
+            "acceptable": [
+              "usable"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We need a usable plan before Monday."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "We need a usable plan before Monday.",
+            "final": "We need a usable plan before Monday."
+          },
+          "grammar_then_spell": {
+            "intermediate": "We need a usabl plan before Monday.",
+            "final": "We need a usable plan before Monday."
+          },
+          "spelling_only": {
+            "intermediate": "We need a usabl plan before Monday.",
+            "final": "We need a usable plan before Monday."
+          }
+        }
+      },
+      {
+        "id": "G12",
+        "category": "spelling and agreement",
+        "original": "Thye is ready to sign the form.",
+        "edits": [
+          {
+            "token_index": 0,
+            "start": 0,
+            "end": 4,
+            "original": "Thye",
+            "acceptable": [
+              "They"
+            ]
+          },
+          {
+            "token_index": 1,
+            "start": 5,
+            "end": 7,
+            "original": "is",
+            "acceptable": [
+              "are"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They are ready to sign the form."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Thye is ready to sign the form.",
+            "final": "Thye is ready to sign the form."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Thye is ready to sign the form.",
+            "final": "Thye is ready to sign the form."
+          },
+          "spelling_only": {
+            "intermediate": "Thye is ready to sign the form.",
+            "final": "Thye is ready to sign the form."
+          }
+        }
+      },
+      {
+        "id": "G13",
+        "category": "spelling and agreement",
+        "original": "She hsa a key to the back door.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 4,
+            "end": 7,
+            "original": "hsa",
+            "acceptable": [
+              "has"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She has a key to the back door."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She has a key to the back door.",
+            "final": "She has a key to the back door."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She hsa a key to the back door.",
+            "final": "She has a key to the back door."
+          },
+          "spelling_only": {
+            "intermediate": "She hsa a key to the back door.",
+            "final": "She has a key to the back door."
+          }
+        }
+      },
+      {
+        "id": "G14",
+        "category": "spelling and agreement",
+        "original": "She hvae a desk by the window.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 4,
+            "end": 8,
+            "original": "hvae",
+            "acceptable": [
+              "has"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She has a desk by the window."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She have a desk by the window.",
+            "final": "She has a desk by the window."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She hvae a desk by the window.",
+            "final": "She have a desk by the window."
+          },
+          "spelling_only": {
+            "intermediate": "She hvae a desk by the window.",
+            "final": "She have a desk by the window."
+          }
+        }
+      },
+      {
+        "id": "G15",
+        "category": "spelling and agreement",
+        "original": "We ar a small team with a tight deadline.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 3,
+            "end": 5,
+            "original": "ar",
+            "acceptable": [
+              "are"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We are a small team with a tight deadline."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "We ar a small team with a tight deadline.",
+            "final": "We ar a small team with a tight deadline."
+          },
+          "grammar_then_spell": {
+            "intermediate": "We ar a small team with a tight deadline.",
+            "final": "We ar a small team with a tight deadline."
+          },
+          "spelling_only": {
+            "intermediate": "We ar a small team with a tight deadline.",
+            "final": "We ar a small team with a tight deadline."
+          }
+        }
+      },
+      {
+        "id": "G16",
+        "category": "contextual word",
+        "original": "The room was to warm for the guests.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 13,
+            "end": 15,
+            "original": "to",
+            "acceptable": [
+              "too"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "The room was too warm for the guests."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "The room was to warm for the guests.",
+            "final": "The room was to warm for the guests."
+          },
+          "grammar_then_spell": {
+            "intermediate": "The room was to warm for the guests.",
+            "final": "The room was to warm for the guests."
+          },
+          "spelling_only": {
+            "intermediate": "The room was to warm for the guests.",
+            "final": "The room was to warm for the guests."
+          }
+        }
+      },
+      {
+        "id": "G17",
+        "category": "contextual word",
+        "original": "We came hear for the conference.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 8,
+            "end": 12,
+            "original": "hear",
+            "acceptable": [
+              "here"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "We came here for the conference."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "We came here for the conference.",
+            "final": "We came here for the conference."
+          },
+          "grammar_then_spell": {
+            "intermediate": "We came hear for the conference.",
+            "final": "We came here for the conference."
+          },
+          "spelling_only": {
+            "intermediate": "We came hear for the conference.",
+            "final": "We came here for the conference."
+          }
+        }
+      },
+      {
+        "id": "G18",
+        "category": "spelling only",
+        "original": "She bought an appl for lunch.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 14,
+            "end": 18,
+            "original": "appl",
+            "acceptable": [
+              "apple"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "She bought an apple for lunch."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She bought an apply for lunch.",
+            "final": "She bought an apply for lunch."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She bought an appl for lunch.",
+            "final": "She bought an apply for lunch."
+          },
+          "spelling_only": {
+            "intermediate": "She bought an appl for lunch.",
+            "final": "She bought an apply for lunch."
+          }
+        }
+      },
+      {
+        "id": "G19",
+        "category": "multiple valid corrections",
+        "original": "They asked for a cak after lunch.",
+        "edits": [
+          {
+            "token_index": 4,
+            "start": 17,
+            "end": 20,
+            "original": "cak",
+            "acceptable": [
+              "cake",
+              "cap",
+              "car"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They asked for a cake after lunch.",
+          "They asked for a cap after lunch.",
+          "They asked for a car after lunch."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "They asked for a cak after lunch.",
+            "final": "They asked for a cak after lunch."
+          },
+          "grammar_then_spell": {
+            "intermediate": "They asked for a cak after lunch.",
+            "final": "They asked for a cak after lunch."
+          },
+          "spelling_only": {
+            "intermediate": "They asked for a cak after lunch.",
+            "final": "They asked for a cak after lunch."
+          }
+        }
+      },
+      {
+        "id": "G20",
+        "category": "clean",
+        "original": "We have an hour to finish the report.",
+        "edits": [],
+        "acceptable_sentences": [
+          "We have an hour to finish the report."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "We have an hour to finish the report.",
+            "final": "We have an hour to finish the report."
+          },
+          "grammar_then_spell": {
+            "intermediate": "We have an hour to finish the report.",
+            "final": "We have an hour to finish the report."
+          },
+          "spelling_only": {
+            "intermediate": "We have an hour to finish the report.",
+            "final": "We have an hour to finish the report."
+          }
+        }
+      },
+      {
+        "id": "G21",
+        "category": "clean",
+        "original": "She has a university degree.",
+        "edits": [],
+        "acceptable_sentences": [
+          "She has a university degree."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She has a university degree.",
+            "final": "She has a university degree."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She has a university degree.",
+            "final": "She has a university degree."
+          },
+          "spelling_only": {
+            "intermediate": "She has a university degree.",
+            "final": "She has a university degree."
+          }
+        }
+      },
+      {
+        "id": "G22",
+        "category": "clean",
+        "original": "The team reviewed the schedule on Wednesday.",
+        "edits": [],
+        "acceptable_sentences": [
+          "The team reviewed the schedule on Wednesday."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "The team reviewed the schedule on Wednesday.",
+            "final": "The team reviewed the schedule on Wednesday."
+          },
+          "grammar_then_spell": {
+            "intermediate": "The team reviewed the schedule on Wednesday.",
+            "final": "The team reviewed the schedule on Wednesday."
+          },
+          "spelling_only": {
+            "intermediate": "The team reviewed the schedule on Wednesday.",
+            "final": "The team reviewed the schedule on Wednesday."
+          }
+        }
+      },
+      {
+        "id": "G23",
+        "category": "clean",
+        "original": "I remember that she does the reports.",
+        "edits": [],
+        "acceptable_sentences": [
+          "I remember that she does the reports."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "I remember that she does the reports.",
+            "final": "I remember that she does the reports."
+          },
+          "grammar_then_spell": {
+            "intermediate": "I remember that she does the reports.",
+            "final": "I remember that she does the reports."
+          },
+          "spelling_only": {
+            "intermediate": "I remember that she does the reports.",
+            "final": "I remember that she does the reports."
+          }
+        }
+      },
+      {
+        "id": "G24",
+        "category": "tense",
+        "original": "Yesterday he walks to work.",
+        "edits": [
+          {
+            "token_index": 2,
+            "start": 13,
+            "end": 18,
+            "original": "walks",
+            "acceptable": [
+              "walked"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Yesterday he walked to work."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Yesterday he walks to work.",
+            "final": "Yesterday he walks to work."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Yesterday he walks to work.",
+            "final": "Yesterday he walks to work."
+          },
+          "spelling_only": {
+            "intermediate": "Yesterday he walks to work.",
+            "final": "Yesterday he walks to work."
+          }
+        }
+      },
+      {
+        "id": "G25",
+        "category": "clean subjunctive",
+        "original": "If I were you, I would wait.",
+        "edits": [],
+        "acceptable_sentences": [
+          "If I were you, I would wait."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "If I were you, I would wait.",
+            "final": "If I were you, I would wait."
+          },
+          "grammar_then_spell": {
+            "intermediate": "If I were you, I would wait.",
+            "final": "If I were you, I would wait."
+          },
+          "spelling_only": {
+            "intermediate": "If I were you, I would wait.",
+            "final": "If I were you, I would wait."
+          }
+        }
+      },
+      {
+        "id": "G26",
+        "category": "clean subjunctive",
+        "original": "I wish I were there today.",
+        "edits": [],
+        "acceptable_sentences": [
+          "I wish I were there today."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "I wish I were there today.",
+            "final": "I wish I were there today."
+          },
+          "grammar_then_spell": {
+            "intermediate": "I wish I were there today.",
+            "final": "I wish I were there today."
+          },
+          "spelling_only": {
+            "intermediate": "I wish I were there today.",
+            "final": "I wish I were there today."
+          }
+        }
+      },
+      {
+        "id": "G27",
+        "category": "clean article and initialism",
+        "original": "She earned an MBA while working full time.",
+        "edits": [],
+        "acceptable_sentences": [
+          "She earned an MBA while working full time."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She earned an MBA while working full time.",
+            "final": "She earned an MBA while working full time."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She earned an MBA while working full time.",
+            "final": "She earned an MBA while working full time."
+          },
+          "spelling_only": {
+            "intermediate": "She earned an MBA while working full time.",
+            "final": "She earned an MBA while working full time."
+          }
+        }
+      },
+      {
+        "id": "G28",
+        "category": "clean object pronoun",
+        "original": "Please make it do the work.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Please make it do the work."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Please make it do the work.",
+            "final": "Please make it do the work."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Please make it do the work.",
+            "final": "Please make it do the work."
+          },
+          "spelling_only": {
+            "intermediate": "Please make it do the work.",
+            "final": "Please make it do the work."
+          }
+        }
+      },
+      {
+        "id": "G29",
+        "category": "clean acronym read as a word",
+        "original": "She works at a NASA lab.",
+        "edits": [],
+        "acceptable_sentences": [
+          "She works at a NASA lab."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "She works at a NASA lab.",
+            "final": "She works at a NASA lab."
+          },
+          "grammar_then_spell": {
+            "intermediate": "She works at a NASA lab.",
+            "final": "She works at a NASA lab."
+          },
+          "spelling_only": {
+            "intermediate": "She works at a NASA lab.",
+            "final": "She works at a NASA lab."
+          }
+        }
+      },
+      {
+        "id": "G30",
+        "category": "spelling and agreement and article",
+        "original": "They is recieving a invitation.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 5,
+            "end": 7,
+            "original": "is",
+            "acceptable": [
+              "are"
+            ]
+          },
+          {
+            "token_index": 2,
+            "start": 8,
+            "end": 17,
+            "original": "recieving",
+            "acceptable": [
+              "receiving"
+            ]
+          },
+          {
+            "token_index": 3,
+            "start": 18,
+            "end": 19,
+            "original": "a",
+            "acceptable": [
+              "an"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "They are receiving an invitation."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "They is receiving a invitation.",
+            "final": "They are receiving an invitation."
+          },
+          "grammar_then_spell": {
+            "intermediate": "They are recieving an invitation.",
+            "final": "They are receiving an invitation."
+          },
+          "spelling_only": {
+            "intermediate": "They is recieving a invitation.",
+            "final": "They is receiving a invitation."
+          }
+        }
+      },
+      {
+        "id": "G31",
+        "category": "plural agreement",
+        "original": "I read several book last year.",
+        "edits": [
+          {
+            "token_index": 3,
+            "start": 15,
+            "end": 19,
+            "original": "book",
+            "acceptable": [
+              "books"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "I read several books last year."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "I read several book last year.",
+            "final": "I read several books last year."
+          },
+          "grammar_then_spell": {
+            "intermediate": "I read several books last year.",
+            "final": "I read several books last year."
+          },
+          "spelling_only": {
+            "intermediate": "I read several book last year.",
+            "final": "I read several book last year."
+          }
+        }
+      },
+      {
+        "id": "G32",
+        "category": "spelling and plural agreement",
+        "original": "Several studnet attended the lecture.",
+        "edits": [
+          {
+            "token_index": 1,
+            "start": 8,
+            "end": 15,
+            "original": "studnet",
+            "acceptable": [
+              "students"
+            ]
+          }
+        ],
+        "acceptable_sentences": [
+          "Several students attended the lecture."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Several student attended the lecture.",
+            "final": "Several students attended the lecture."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Several studnet attended the lecture.",
+            "final": "Several student attended the lecture."
+          },
+          "spelling_only": {
+            "intermediate": "Several studnet attended the lecture.",
+            "final": "Several student attended the lecture."
+          }
+        }
+      },
+      {
+        "id": "G33",
+        "category": "clean quantifier",
+        "original": "Many people agree with these data.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Many people agree with these data."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Many people agree with these data.",
+            "final": "Many people agree with these data."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Many people agree with these data.",
+            "final": "Many people agree with these data."
+          },
+          "spelling_only": {
+            "intermediate": "Many people agree with these data.",
+            "final": "Many people agree with these data."
+          }
+        }
+      },
+      {
+        "id": "G34",
+        "category": "clean quantifier and adjective",
+        "original": "Few good options remain.",
+        "edits": [],
+        "acceptable_sentences": [
+          "Few good options remain."
+        ],
+        "methods": {
+          "spell_then_grammar": {
+            "intermediate": "Few good options remain.",
+            "final": "Few good options remain."
+          },
+          "grammar_then_spell": {
+            "intermediate": "Few good options remain.",
+            "final": "Few good options remain."
+          },
+          "spelling_only": {
+            "intermediate": "Few good options remain.",
+            "final": "Few good options remain."
+          }
+        }
+      }
+    ]
+  }
+}

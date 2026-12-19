@@ -1,0 +1,587 @@
+[
+  {
+    "id": "G01",
+    "category": "spelling only",
+    "original": "Please check the calender before noon.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 17,
+        "end": 25,
+        "original": "calender",
+        "acceptable": [
+          "calendar"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Please check the calendar before noon."
+    ]
+  },
+  {
+    "id": "G02",
+    "category": "spelling only",
+    "original": "She lost the receeipt after lunch.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 13,
+        "end": 21,
+        "original": "receeipt",
+        "acceptable": [
+          "receipt"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She lost the receipt after lunch."
+    ]
+  },
+  {
+    "id": "G03",
+    "category": "agreement",
+    "original": "They is ready for the inspection.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 5,
+        "end": 7,
+        "original": "is",
+        "acceptable": [
+          "are"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They are ready for the inspection."
+    ]
+  },
+  {
+    "id": "G04",
+    "category": "agreement",
+    "original": "She have the key in her pocket.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 4,
+        "end": 8,
+        "original": "have",
+        "acceptable": [
+          "has"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She has the key in her pocket."
+    ]
+  },
+  {
+    "id": "G05",
+    "category": "article",
+    "original": "I waited a hour for the bus.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 9,
+        "end": 10,
+        "original": "a",
+        "acceptable": [
+          "an"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "I waited an hour for the bus."
+    ]
+  },
+  {
+    "id": "G06",
+    "category": "article",
+    "original": "We need an new plan by Friday.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 8,
+        "end": 10,
+        "original": "an",
+        "acceptable": [
+          "a"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We need a new plan by Friday."
+    ]
+  },
+  {
+    "id": "G07",
+    "category": "preposition",
+    "original": "The train arrived to the station at dusk.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 18,
+        "end": 20,
+        "original": "to",
+        "acceptable": [
+          "at"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The train arrived at the station at dusk."
+    ]
+  },
+  {
+    "id": "G08",
+    "category": "word form",
+    "original": "The film was believe.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 13,
+        "end": 20,
+        "original": "believe",
+        "acceptable": [
+          "believable"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The film was believable."
+    ]
+  },
+  {
+    "id": "G09",
+    "category": "spelling and article",
+    "original": "I packed a urgnt message for the courier.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 9,
+        "end": 10,
+        "original": "a",
+        "acceptable": [
+          "an"
+        ]
+      },
+      {
+        "token_index": 3,
+        "start": 11,
+        "end": 16,
+        "original": "urgnt",
+        "acceptable": [
+          "urgent"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "I packed an urgent message for the courier."
+    ]
+  },
+  {
+    "id": "G10",
+    "category": "spelling and article",
+    "original": "She bought an unniform for work.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 11,
+        "end": 13,
+        "original": "an",
+        "acceptable": [
+          "a"
+        ]
+      },
+      {
+        "token_index": 3,
+        "start": 14,
+        "end": 22,
+        "original": "unniform",
+        "acceptable": [
+          "uniform"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She bought a uniform for work."
+    ]
+  },
+  {
+    "id": "G11",
+    "category": "spelling and article",
+    "original": "We need a usabl plan before Monday.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 10,
+        "end": 15,
+        "original": "usabl",
+        "acceptable": [
+          "usable"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We need a usable plan before Monday."
+    ]
+  },
+  {
+    "id": "G12",
+    "category": "spelling and agreement",
+    "original": "Thye is ready to sign the form.",
+    "edits": [
+      {
+        "token_index": 0,
+        "start": 0,
+        "end": 4,
+        "original": "Thye",
+        "acceptable": [
+          "They"
+        ]
+      },
+      {
+        "token_index": 1,
+        "start": 5,
+        "end": 7,
+        "original": "is",
+        "acceptable": [
+          "are"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They are ready to sign the form."
+    ]
+  },
+  {
+    "id": "G13",
+    "category": "spelling and agreement",
+    "original": "She hsa a key to the back door.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 4,
+        "end": 7,
+        "original": "hsa",
+        "acceptable": [
+          "has"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She has a key to the back door."
+    ]
+  },
+  {
+    "id": "G14",
+    "category": "spelling and agreement",
+    "original": "She hvae a desk by the window.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 4,
+        "end": 8,
+        "original": "hvae",
+        "acceptable": [
+          "has"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She has a desk by the window."
+    ]
+  },
+  {
+    "id": "G15",
+    "category": "spelling and agreement",
+    "original": "We ar a small team with a tight deadline.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 3,
+        "end": 5,
+        "original": "ar",
+        "acceptable": [
+          "are"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We are a small team with a tight deadline."
+    ]
+  },
+  {
+    "id": "G16",
+    "category": "contextual word",
+    "original": "The room was to warm for the guests.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 13,
+        "end": 15,
+        "original": "to",
+        "acceptable": [
+          "too"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "The room was too warm for the guests."
+    ]
+  },
+  {
+    "id": "G17",
+    "category": "contextual word",
+    "original": "We came hear for the conference.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 8,
+        "end": 12,
+        "original": "hear",
+        "acceptable": [
+          "here"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "We came here for the conference."
+    ]
+  },
+  {
+    "id": "G18",
+    "category": "spelling only",
+    "original": "She bought an appl for lunch.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 14,
+        "end": 18,
+        "original": "appl",
+        "acceptable": [
+          "apple"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "She bought an apple for lunch."
+    ]
+  },
+  {
+    "id": "G19",
+    "category": "multiple valid corrections",
+    "original": "They asked for a cak after lunch.",
+    "edits": [
+      {
+        "token_index": 4,
+        "start": 17,
+        "end": 20,
+        "original": "cak",
+        "acceptable": [
+          "cake",
+          "cap",
+          "car"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They asked for a cake after lunch.",
+      "They asked for a cap after lunch.",
+      "They asked for a car after lunch."
+    ]
+  },
+  {
+    "id": "G20",
+    "category": "clean",
+    "original": "We have an hour to finish the report.",
+    "edits": [],
+    "acceptable_sentences": [
+      "We have an hour to finish the report."
+    ]
+  },
+  {
+    "id": "G21",
+    "category": "clean",
+    "original": "She has a university degree.",
+    "edits": [],
+    "acceptable_sentences": [
+      "She has a university degree."
+    ]
+  },
+  {
+    "id": "G22",
+    "category": "clean",
+    "original": "The team reviewed the schedule on Wednesday.",
+    "edits": [],
+    "acceptable_sentences": [
+      "The team reviewed the schedule on Wednesday."
+    ]
+  },
+  {
+    "id": "G23",
+    "category": "clean",
+    "original": "I remember that she does the reports.",
+    "edits": [],
+    "acceptable_sentences": [
+      "I remember that she does the reports."
+    ]
+  },
+  {
+    "id": "G24",
+    "category": "tense",
+    "original": "Yesterday he walks to work.",
+    "edits": [
+      {
+        "token_index": 2,
+        "start": 13,
+        "end": 18,
+        "original": "walks",
+        "acceptable": [
+          "walked"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Yesterday he walked to work."
+    ]
+  },
+  {
+    "id": "G25",
+    "category": "clean subjunctive",
+    "original": "If I were you, I would wait.",
+    "edits": [],
+    "acceptable_sentences": [
+      "If I were you, I would wait."
+    ]
+  },
+  {
+    "id": "G26",
+    "category": "clean subjunctive",
+    "original": "I wish I were there today.",
+    "edits": [],
+    "acceptable_sentences": [
+      "I wish I were there today."
+    ]
+  },
+  {
+    "id": "G27",
+    "category": "clean article and initialism",
+    "original": "She earned an MBA while working full time.",
+    "edits": [],
+    "acceptable_sentences": [
+      "She earned an MBA while working full time."
+    ]
+  },
+  {
+    "id": "G28",
+    "category": "clean object pronoun",
+    "original": "Please make it do the work.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Please make it do the work."
+    ]
+  },
+  {
+    "id": "G29",
+    "category": "clean acronym read as a word",
+    "original": "She works at a NASA lab.",
+    "edits": [],
+    "acceptable_sentences": [
+      "She works at a NASA lab."
+    ]
+  },
+  {
+    "id": "G30",
+    "category": "spelling and agreement and article",
+    "original": "They is recieving a invitation.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 5,
+        "end": 7,
+        "original": "is",
+        "acceptable": [
+          "are"
+        ]
+      },
+      {
+        "token_index": 2,
+        "start": 8,
+        "end": 17,
+        "original": "recieving",
+        "acceptable": [
+          "receiving"
+        ]
+      },
+      {
+        "token_index": 3,
+        "start": 18,
+        "end": 19,
+        "original": "a",
+        "acceptable": [
+          "an"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "They are receiving an invitation."
+    ]
+  },
+  {
+    "id": "G31",
+    "category": "plural agreement",
+    "original": "I read several book last year.",
+    "edits": [
+      {
+        "token_index": 3,
+        "start": 15,
+        "end": 19,
+        "original": "book",
+        "acceptable": [
+          "books"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "I read several books last year."
+    ]
+  },
+  {
+    "id": "G32",
+    "category": "spelling and plural agreement",
+    "original": "Several studnet attended the lecture.",
+    "edits": [
+      {
+        "token_index": 1,
+        "start": 8,
+        "end": 15,
+        "original": "studnet",
+        "acceptable": [
+          "students"
+        ]
+      }
+    ],
+    "acceptable_sentences": [
+      "Several students attended the lecture."
+    ]
+  },
+  {
+    "id": "G33",
+    "category": "clean quantifier",
+    "original": "Many people agree with these data.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Many people agree with these data."
+    ]
+  },
+  {
+    "id": "G34",
+    "category": "clean quantifier and adjective",
+    "original": "Few good options remain.",
+    "edits": [],
+    "acceptable_sentences": [
+      "Few good options remain."
+    ]
+  }
+]

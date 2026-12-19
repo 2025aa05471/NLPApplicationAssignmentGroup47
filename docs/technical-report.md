@@ -1,0 +1,171 @@
+# Technical Report
+
+NLP Applications · Assignment 1 · Problem Statement 2
+
+The browser app handles spelling and wrong-word suggestions. The batch experiment compares the order of lightweight spelling and grammar corrections. See the [repository README](../README.md) for installation and reproduction commands.
+
+## Method
+
+`checker.py` preserves character offsets and keeps punctuation, casing, and whitespace when applying word replacements. The candidate generator tests deletions, insertions, substitutions, and adjacent transpositions against a dictionary derived from the Brown Corpus and a manually curated supplement of modern terms. When no one-edit word exists, a fallback searches two-edit words and same-sound words. Same-sound words share a Soundex code and differ in length by at most one letter. The fallback runs only for words of 5–12 letters and at most 10 times per request, which bounds the worst case to about 1.3 s for 20 unknown long words. A short list of word groups such as `their/there/they're` adds candidates for contextual errors that pass dictionary lookup. A bundled list protects capitalized given names, including at the start of sentences. The app also protects glossary entries, recognized abbreviations, URLs, email addresses, and numbered identifiers. An unknown all-caps word of four or more letters can be considered for correction. The recommended replacement keeps the capitalization.
+
+The baseline flags unknown words after the same preprocessing and protections. It picks the most frequent one-edit candidate and leaves the word unchanged when no candidate exists. The contextual approach ranks one-edit candidates, fallback candidates and curated confusion candidates by word frequency and immediate neighbors.
+
+```text
+score(candidate) = 0.45 × ln(1 + frequency)
+                 + Σ ln(1 + 300 × bigram count / (unigram count + 30))
+                 + 6.0 if a neighboring pair appears in the phrase list
+                 + 3.0 for the plane candidate in a boarding or exit context
+```
+
+The sum considers the left and right bigrams within the current sentence. Dividing bigram counts by smoothed unigram counts favors characteristic combinations and limits spikes for rare words. The frequency term uses the observed count when available and a fixed prior of 16 for modern words missing from the corpus. The aviation cue combines a nearby action such as “boarded” or “left” with an aviation term such as “pilot.” A contextual alert requires a score gain of 1.65 and a context-only gain of 1.65 over the original. Preselection requires supporting evidence and a lead of at least 0.65 over the runner-up. Comparable contextual support for competing words, such as “cake” and “car,” leaves the choice to the user. Suggestions for unknown capitals require stronger evidence. These thresholds are heuristic. Scores indicate relative ranking within one issue. Each suggestion card states the winning score, its margin over the runner-up, the corpus count and the context evidence, so the user can see why a word was preselected or kept.
+
+The vocabulary and phrase list are inspectable in [data](../data/). To recreate the counts, download [the Brown archive](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip) and run `python build_model.py /path/to/brown.zip`. The builder preserves unigrams and includes word pairs seen at least twice. See the [corpus redistribution notice](../data/BROWN-README.txt).
+
+## Task A evaluation
+
+The [spelling dataset](../evaluation/spelling_cases.json) contains 46 cases and 35 labelled error tokens. Cases include typos, real-word confusion, several errors in one sentence, ambiguous corrections, clean sentences, names, and domain terms. Each label identifies an original token and the acceptable replacements. S35–S42 were added after browser testing. S43–S46 were added after the fallback search was written and were not used to tune thresholds. The other cases include examples used to refine the checker, so the figures are optimistic for unseen text.
+
+| Metric | Dictionary baseline | Contextual checker |
+|---|---:|---:|
+| Detection precision | 96.15% (25/26) | 97.06% (33/34) |
+| Detection recall | 71.43% (25/35) | 94.29% (33/35) |
+| Detection F1 | 81.97% | 95.65% |
+| Correction accuracy | 65.71% (23/35) | 85.71% (30/35) |
+| False correction rate | 0.38% (1/266) | 0.00% (0/266) |
+| Sentence-level correctness | 71.74% (33/46) | 89.13% (41/46) |
+
+Evaluation aligns each token with its original position. A flagged labelled token is a true positive even when the checker abstains or ranks the wrong replacement. A flag on a clean token is a false positive. A missed labelled token is a false negative. Precision is TP/(TP+FP), recall is TP/(TP+FN), and F1 is 2TP/(2TP+FP+FN). Correction accuracy is the number of labelled tokens replaced with any acceptable answer divided by all labelled error tokens. False correction rate counts unlabelled tokens actually changed, divided by all unlabelled word tokens. Sentence-level correctness in Task B requires an exact match to any complete reference sentence, including the untouched original for a clean case.
+
+The case set is small and covers selected problem types. It measures performance on the included cases. Both methods share a dictionary, so vocabulary gaps can affect either method. A later local browser test also missed “to heavy.” Real-word coverage depends on the available context evidence.
+
+### Failure analysis
+
+| Case | Observed result | Why it failed |
+|---|---|---|
+| S18 · “cancalled” | The checker lists “cancelled” and keeps the original by default. | “Cancelled” has sparse corpus evidence and no matching neighbor pairs. “Canceled” lies outside the one-edit search. |
+| S20 · “ordered the cak” | The checker offers alternatives and defaults to “Keep original.” | The sentence provides weak evidence for choosing a specific object. The scoring rule counts this abstention as an uncorrected error. |
+| S40 · “sow a button” | Both methods miss the error. | “Sow” is in the dictionary, and “sow/sew” is outside the supported confusion list. |
+| S43 · “NASA” | The baseline changes it to “NARA.” The checker flags it but keeps the original. | “NASA” is missing from the vocabulary, and four-letter capitals are eligible for correction. The checker's stronger evidence rule for capitals prevents the edit but still raises a false alarm. |
+| S45 · “deployement” | The checker lists “deployment” and keeps the original. | “Deployment” occurs once in the Brown Corpus, so frequency and context evidence stay below the preselection threshold. |
+| S46 · “meet you hear” | Both methods miss the error. | “Hear/here” is in the confusion list. “Here at” occurs 10 times in the corpus, but “you hear” occurs 11 times against 7 for “you here,” so the context gain for “here” stays below the 1.65 threshold. |
+
+The [virtual-lab evidence](#virtual-lab-evidence) shows the correction workflow and examples of a missed error and a retained original.
+
+## Task B experiment
+
+The [grammar dataset](../evaluation/grammar_cases.json) has 34 sentences and 28 annotated errors. It covers spelling only, grammar only, mixed errors, contextual errors, ambiguous targets, and clean inputs. Its grammar labels include subject–verb agreement, indefinite articles, prepositions, word form, and tense. The clean controls include subjunctive “I were,” an initialism preceded by “an,” an object pronoun (“make it do”), an acronym read as a word (“a NASA lab”) and quantifiers before correct plurals. G28–G34 were added to test the new rules and the false positives found in review.
+
+The experimental component in `grammar.py` implements three rules.
+
+- **Subject–verb agreement.** It corrects a personal pronoun followed by a form of *be*, *have* or *do*. The rule skips the pronoun when the previous word is a causative or perception verb such as *make*, *let* or *see*, because “make it do” takes a bare infinitive. It also skips coordinated subjects such as “he and I.”
+- **Indefinite articles.** It corrects *a/an* before recognized words, with pronunciation exceptions for words such as *hour* and *uniform*. Capitals of up to four letters are read letter by letter (“an MBA”). Acronyms read as words, such as NASA and UNESCO, follow their first letter.
+- **Plural agreement after quantifiers.** After *many*, *several*, *few*, *both*, *these* or *those*, it pluralizes a singular noun when the plural occurs at least five times in the corpus. The rule fires only when the noun is followed by a sentence end, a preposition, a time word, an auxiliary or a past-tense verb. This keeps “few good options” unchanged.
+
+Prepositions, word form, and tense remain diagnostic cases for the evaluation. Both orders use the same two components and each component runs once. Automated batch results use only preselected spelling replacements.
+
+| Strategy | Correction accuracy | False correction rate | Sentence-level correctness |
+|---|---:|---:|---:|
+| Spelling only | 28.57% (8/28) | 0.00% (0/193) | 47.06% (16/34) |
+| Spelling → grammar | 67.86% (19/28) | 0.00% (0/193) | 76.47% (26/34) |
+| Grammar → spelling | 53.57% (15/28) | 0.00% (0/193) | 64.71% (22/34) |
+
+| Case | Spelling → grammar | Grammar → spelling |
+|---|---|---|
+| G09 · “a urgnt message” | “a urgent message” → “an urgent message” | “a urgnt message” → “a urgent message” |
+| G10 · “an unniform” | “an uniform” → “a uniform” | “an unniform” → “an uniform” |
+| G14 · “She hvae” | “She have” → “She has” | “She hvae” → “She have” |
+| G32 · “Several studnet attended” | “Several student” → “Several students” | “Several studnet” → “Several student” |
+| G30 · “They is recieving a invitation” | “They is receiving a invitation” → “They are receiving an invitation” | “They are recieving an invitation” → “They are receiving an invitation” |
+
+Spelling repair exposed grammar cues. In G09 and G10 it made an unknown word recognizable to the article rule. In G14 it exposed an agreement error in the verb. The grammar-first run left those issues until after its only grammar pass. G32 repeats the G14 pattern for plural agreement. G30 is the one mixed case where the grammar-first pass edits the sentence before spelling. Both orders reach the same final sentence because the article and agreement edits do not touch the misspelled word. In G12 both orders retain “Thye,” so the agreement rule never sees the expected pronoun. In G18 both orders select “apply” for “appl,” creating an invalid noun phrase. Neither order produced two grammatical outputs with different meanings on this set. G19 illustrates that risk because “cake,” “cap,” and “car” give grammatical sentences with different meanings. The dataset accepts all three, and both pipelines leave the ambiguous edit for review. Both preserved the clean controls, including “If I were you.” The JSON records the intermediate and final sentence for every case.
+
+In the seven original mixed cases (G09–G15), the grammar-first pass left the input unchanged. G30 adds a case where it does edit first. There the grammar edit did not change the spelling candidates, because the spelling score uses only the immediate neighbors “are” and “an,” and “receiving” wins with either neighbor. The set still cannot show a grammar edit that changes which spelling candidate wins.
+
+### Existing writing tools
+
+The same eight original sentences were tested independently in **Harper CLI 3.4.0** and **macOS 26.7.1 Spelling and Grammar**. The macOS run used the public AppKit proofreading interface associated with system spelling and grammar checks. Neither tool was given our gold labels or a pre-corrected sentence. The comparison concerns the first set of diagnostics and suggestions. Interactive rewriting, Apple Intelligence, and other editions were outside this test.
+
+| Case | Harper | macOS Spelling and Grammar |
+|---|---|---|
+| G03 · pronoun agreement | Suggested “are.” | Offered “am” and “are” for the agreement warning. |
+| G07 · preposition | Suggested “at” and “in.” | No diagnostic. |
+| G09 · interacting article and typo | Flagged both and included “an” and “urgent.” | Detected the typo and offered “urgent.” |
+| G10 · interacting article and typo | Suggested “uniform,” leaving the article warning absent. | Suggested “uniform,” leaving the article warning absent. |
+| G14 · interacting verb typo and agreement | Listed “have” before the reference “has.” | Suggested “have” and separately flagged a possible sentence fragment. |
+| G16 · “to warm” | No diagnostic. | No diagnostic. |
+| G19 · ambiguous spelling | Preferred “cat,” with “cake” and “car” among alternatives. | Preferred “cal,” with “car” among the first five alternatives. |
+| G21 · clean “a university” | No diagnostic. | No diagnostic. |
+
+See [raw product results](../evaluation/product_results.json). On macOS with Swift and the [Harper CLI](https://github.com/Automattic/harper/releases/tag/v3.4.0), regenerate them with these commands.
+
+```bash
+swiftc evaluation/apple_proofreading.swift -o /tmp/assignment-apple-proofreading
+python compare_products.py --harper /path/to/harper-cli --apple /tmp/assignment-apple-proofreading
+```
+
+## Proposed integrated architecture
+
+```mermaid
+flowchart TD
+    A["Input text"] --> B["Preprocess text and protect names and terms"]
+    B --> C["Detect non-word and contextual spelling errors"]
+    B --> D["Analyze grammar with POS, morphology and dependency parsing"]
+    C --> E["Generate spelling and grammar candidates with original option"]
+    D --> E
+    E --> F["Rank compatible edit sets using context and grammar"]
+    F --> G["Resolve conflicts and check for meaning changes"]
+    G --> H["Apply high-confidence edits"]
+    G --> I["Request user confirmation for ambiguous edits"]
+    H --> J["Validate once and present final text"]
+    I --> J
+```
+
+| Criterion | Sequential pipeline (spelling, then rules) | Joint contextual model |
+|---|---|---|
+| Correction accuracy and context | 67.86% correction accuracy and 76.47% sentence correctness on the 34-case set. Uses only adjacent words, so long-range agreement is missed. | Not measured here. Can use the whole sentence, so it should handle long-range agreement and ambiguous nouns better. |
+| Complexity and response time | About 1.8 ms per sentence for both orders on a laptop CPU. The worst case is bounded by the fallback budget. | One encoder or sequence-to-sequence pass per sentence. Typically tens to hundreds of milliseconds on a CPU, and it needs more memory. |
+| Annotated training data | Needs only corpus counts and hand-written rules. | Needs many paired erroneous and corrected sentences that cover spelling and grammar together. |
+| Interpretability | Each edit has a rule or a score with its margin and evidence. | Edits come from model probabilities and are hard to explain. |
+| Preserving meaning | Edits are single tokens and the original is kept when evidence is weak. | Can rewrite freely, so it needs a separate meaning check. |
+
+The two-stage pipeline is inexpensive and explainable. Spelling first was the better default on these rules. It exposes cues for the grammar stage, but a wrong early lexical choice can hide the intended syntax. A joint contextual model could rank interacting edits in one pass, expanding the context beyond adjacent tokens. That approach needs more annotated spelling and grammar pairs, has higher inference costs, and is harder to trace.
+
+A bounded candidate reranker combines useful properties of both. Use dictionary membership to identify non-words and a POS and morphology check to identify agreement errors. Dependency parsing links subjects to verbs even across intervening words. Flag an in-vocabulary word as contextual only when a second lexical candidate improves fit without introducing an unsupported grammatical change. Prefer spelling first for unknown words that block parsing. When proposals overlap or touch related tokens, score the original, each single edit, and a small set of compatible edit combinations. Bound the candidate count and cache document analysis during review to control latency. Start with rules and count-based ranking, then test a contextual encoder against a separately collected set before committing to its extra latency or training needs.
+
+Compare the final parse with the original and protect names, quantities, units, negation, and glossary terms. A change to a content word that makes a sentence more fluent can still change its meaning. Ask for confirmation when plausible options point to different entities or actions, when the contextual margin is small, or when components disagree without strong evidence. Keep the reason and original span for each edit. Apply edits once and run one validation pass. If validation introduces new warnings, surface the result for review and avoid repeatedly rewriting the same span.
+
+## Virtual lab evidence
+
+The web interface and batch evaluation were run on a Linux VM in BITS Prayogshala. The browser connected to Flask at `http://127.0.0.1:5183` inside the VM. The screenshots below were captured in the lab before the fallback search, the plural rule, the clickable highlights and the order comparison panel were added. The tables above come from the current `evaluation/results.json`.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m flask --app app run --host 127.0.0.1 --port 5183
+# In a second terminal, run the evaluation.
+.venv/bin/python evaluate.py --output evaluation/results-prayogshala.json
+```
+
+![Example input and issue count](../screenshots/prayogshala-review-full.png)
+
+Figure 2. After Check text, the app reports three issues in the two-sentence example.
+
+![Ranked suggestions before applying changes](../screenshots/prayogshala-suggestions-full.png)
+
+Figure 3. The app highlights the three issues and lists a suggested replacement and score for each. The corrected passage still shows the original text before any changes are applied.
+
+![Successful correction and ranked candidates](../screenshots/prayogshala-corrected-full.png)
+
+Figure 4. After applying the suggestions, the app shows both passages. It fixes “chek,” “to long,” and “conection” and keeps “Kubernetes.”
+
+![Failure and retained original](../screenshots/prayogshala-failure-full.png)
+
+Figure 5. The checker flags “cancalled” and defaults to “Keep original.” It misses “sow” in “sow a button” because the spelling is valid and the pair is outside the confusion list.
+
+## References
+
+- [Brown Corpus in the NLTK Book](https://www.nltk.org/book/ch02.html#brown-corpus) describes the corpus used for the bundled word and bigram counts.
+- [Flask documentation](https://flask.palletsprojects.com/en/stable/) covers the HTTP server, templating, and local development workflow.
+- [Peter Norvig’s spelling corrector](https://www.norvig.com/spell-correct.html) explains one-edit candidate generation and frequency ranking.
+- [Harper CLI 3.4.0](https://github.com/Automattic/harper/releases/tag/v3.4.0) provides one external comparison.
+- [Apple NSSpellChecker documentation](https://developer.apple.com/documentation/appkit/nsspellchecker) describes the macOS spelling and grammar checks used for the other comparison.
