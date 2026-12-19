@@ -147,47 +147,47 @@ python3 -m venv .venv
 .venv/bin/python evaluate.py
 ```
 
-![The test suite passes (26 tests) and the evaluation prints the dictionary-baseline spelling metrics](../screenshots/lab-01-tests-and-spelling-metrics.png)
+![Tests and baseline metrics](../screenshots/lab-01-tests-and-spelling-metrics.png)
 
 Figure 1. The test suite passes (26 tests) and the evaluation prints the dictionary-baseline spelling metrics.
 
-![Contextual checker metrics: 30 of 35 errors corrected, detection F1 0](../screenshots/lab-02-contextual-metrics.png)
+![Contextual checker metrics](../screenshots/lab-02-contextual-metrics.png)
 
 Figure 2. Contextual checker metrics: 30 of 35 errors corrected, detection F1 0.9565, no clean tokens changed. The grammar section begins with the spelling-only run.
 
-![Grammar experiment: spelling first reaches 0](../screenshots/lab-03-grammar-order-metrics.png)
+![Grammar order metrics](../screenshots/lab-03-grammar-order-metrics.png)
 
 Figure 3. Grammar experiment: spelling first reaches 0.7647 sentence correctness and grammar first reaches 0.6471. Neither strategy changes a clean token.
 
-![The Flask app running at 127](../screenshots/lab-04-app-home.png)
+![App home page](../screenshots/lab-04-app-home.png)
 
 Figure 4. The Flask app running at 127.0.0.1:5183 inside the lab VM.
 
-![After Check text, the app highlights “chek,” “to” and “conection](../screenshots/lab-05-ranked-suggestions.png)
+![Ranked suggestions](../screenshots/lab-05-ranked-suggestions.png)
 
 Figure 5. After Check text, the app highlights “chek,” “to” and “conection.” Each card shows the score, the margin over the runner-up, the corpus count and the context evidence.
 
-![After Apply selected changes, the corrected passage fixes all three errors and keeps “Kubernetes](../screenshots/lab-06-corrected-text.png)
+![Corrected text](../screenshots/lab-06-corrected-text.png)
 
 Figure 6. After Apply selected changes, the corrected passage fixes all three errors and keeps “Kubernetes.”
 
-![The Flask terminal prints the original and corrected text for each applied request](../screenshots/lab-07-terminal-output.png)
+![Terminal output](../screenshots/lab-07-terminal-output.png)
 
 Figure 7. The Flask terminal prints the original and corrected text for each applied request.
 
-![Failure case: “meting” gets a confident suggestion, “cancalled” defaults to Keep original because the evidence is weak, and “sow” is not flagged](../screenshots/lab-08-failure-review.png)
+![Failure case review](../screenshots/lab-08-failure-review.png)
 
 Figure 8. Failure case: “meting” gets a confident suggestion, “cancalled” defaults to Keep original because the evidence is weak, and “sow” is not flagged.
 
-![After applying, “cancalled” and the real-word error “sow” remain in the output](../screenshots/lab-09-failure-result.png)
+![Failure case result](../screenshots/lab-09-failure-result.png)
 
 Figure 9. After applying, “cancalled” and the real-word error “sow” remain in the output.
 
-![Order comparison where the outcome differs](../screenshots/lab-10-order-comparison-differs.png)
+![Order comparison with different outcomes](../screenshots/lab-10-order-comparison-differs.png)
 
 Figure 10. Order comparison where the outcome differs. Spelling first exposes “student” and “have” to the grammar rules and gives “Several students … She has.” Grammar first sees only misspellings and leaves “Several student … She have.”
 
-![Order comparison where grammar first edits before spelling](../screenshots/lab-11-order-comparison-same.png)
+![Order comparison with the same outcome](../screenshots/lab-11-order-comparison-same.png)
 
 Figure 11. Order comparison where grammar first edits before spelling. Both strategies reach “They are receiving an invitation.”
 
