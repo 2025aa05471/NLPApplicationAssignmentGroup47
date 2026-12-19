@@ -4,7 +4,7 @@ NLP Applications · Assignment 1 · Problem Statement 2
 
 A Flask app that highlights English spelling and word-choice errors, ranks possible corrections, and lets the user accept, reject, or choose an alternative. A grammar component corrects subject–verb agreement, indefinite articles and plural agreement after quantifiers. The app and the batch experiment compare spelling-first and grammar-first correction.
 
-![The browser app showing highlighted original text, ranked suggestions, and the corrected result](screenshots/prayogshala-corrected-full.png)
+![The browser app showing highlighted original text, ranked suggestions, and the corrected result](screenshots/lab-06-corrected-text.png)
 
 ## Run locally
 
@@ -71,6 +71,6 @@ The tests cover candidate generation, the grammar rules, clean controls, the ord
 | [data/](data/) | Bundled word and context counts, glossary, and curated language lists |
 | [evaluation/](evaluation/) | Labelled datasets, recorded results, and external comparison output |
 | [tests/](tests/), [pytest.ini](pytest.ini) | Unit and endpoint tests |
-| [screenshots/](screenshots/) | [Example input](screenshots/prayogshala-review-full.png), [ranked suggestions](screenshots/prayogshala-suggestions-full.png), [completed correction](screenshots/prayogshala-corrected-full.png), and [failure case](screenshots/prayogshala-failure-full.png) |
+| [screenshots/](screenshots/) | Lab evidence: [tests and metrics](screenshots/lab-01-tests-and-spelling-metrics.png), [ranked suggestions](screenshots/lab-05-ranked-suggestions.png), [completed correction](screenshots/lab-06-corrected-text.png), [terminal output](screenshots/lab-07-terminal-output.png), [failure case](screenshots/lab-08-failure-review.png) and [order comparison](screenshots/lab-10-order-comparison-differs.png) |
 
 The local scoring data uses the Brown Corpus. Its [redistribution notice](data/BROWN-README.txt) is included, and the [technical report](docs/technical-report.md#references) lists the external resources.

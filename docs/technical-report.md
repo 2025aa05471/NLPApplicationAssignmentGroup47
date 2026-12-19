@@ -49,7 +49,7 @@ The case set is small and covers selected problem types. It measures performance
 | S45 · “deployement” | The checker lists “deployment” and keeps the original. | “Deployment” occurs once in the Brown Corpus, so frequency and context evidence stay below the preselection threshold. |
 | S46 · “meet you hear” | Both methods miss the error. | “Hear/here” is in the confusion list. “Here at” occurs 10 times in the corpus, but “you hear” occurs 11 times against 7 for “you here,” so the context gain for “here” stays below the 1.65 threshold. |
 
-The [virtual-lab evidence](#virtual-lab-evidence) shows the correction workflow and examples of a missed error and a retained original.
+The [virtual-lab evidence](#virtual-lab-evidence) shows S18 and S40 in the browser (Figures 8 and 9).
 
 ## Task B experiment
 
@@ -136,31 +136,60 @@ Compare the final parse with the original and protect names, quantities, units, 
 
 ## Virtual lab evidence
 
-The web interface and batch evaluation were run on a Linux VM in BITS Prayogshala. The browser connected to Flask at `http://127.0.0.1:5183` inside the VM. The screenshots below were captured in the lab before the fallback search, the plural rule, the clickable highlights and the order comparison panel were added. The tables above come from the current `evaluation/results.json`.
+The web interface and batch evaluation were run on a Linux VM in BITS Prayogshala. The browser connected to Flask at `http://127.0.0.1:5183` inside the VM. The screenshots below were captured in the lab with the final code. The metrics printed in the lab match the tables above and the committed `evaluation/results.json`.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m flask --app app run --host 127.0.0.1 --port 5183
 # In a second terminal, run the evaluation.
-.venv/bin/python evaluate.py --output evaluation/results-prayogshala.json
+.venv/bin/python -m pytest
+.venv/bin/python evaluate.py
 ```
 
-![Example input and issue count](../screenshots/prayogshala-review-full.png)
+![The test suite passes (26 tests) and the evaluation prints the dictionary-baseline spelling metrics](../screenshots/lab-01-tests-and-spelling-metrics.png)
 
-Figure 2. After Check text, the app reports three issues in the two-sentence example.
+Figure 1. The test suite passes (26 tests) and the evaluation prints the dictionary-baseline spelling metrics.
 
-![Ranked suggestions before applying changes](../screenshots/prayogshala-suggestions-full.png)
+![Contextual checker metrics: 30 of 35 errors corrected, detection F1 0](../screenshots/lab-02-contextual-metrics.png)
 
-Figure 3. The app highlights the three issues and lists a suggested replacement and score for each. The corrected passage still shows the original text before any changes are applied.
+Figure 2. Contextual checker metrics: 30 of 35 errors corrected, detection F1 0.9565, no clean tokens changed. The grammar section begins with the spelling-only run.
 
-![Successful correction and ranked candidates](../screenshots/prayogshala-corrected-full.png)
+![Grammar experiment: spelling first reaches 0](../screenshots/lab-03-grammar-order-metrics.png)
 
-Figure 4. After applying the suggestions, the app shows both passages. It fixes “chek,” “to long,” and “conection” and keeps “Kubernetes.”
+Figure 3. Grammar experiment: spelling first reaches 0.7647 sentence correctness and grammar first reaches 0.6471. Neither strategy changes a clean token.
 
-![Failure and retained original](../screenshots/prayogshala-failure-full.png)
+![The Flask app running at 127](../screenshots/lab-04-app-home.png)
 
-Figure 5. The checker flags “cancalled” and defaults to “Keep original.” It misses “sow” in “sow a button” because the spelling is valid and the pair is outside the confusion list.
+Figure 4. The Flask app running at 127.0.0.1:5183 inside the lab VM.
+
+![After Check text, the app highlights “chek,” “to” and “conection](../screenshots/lab-05-ranked-suggestions.png)
+
+Figure 5. After Check text, the app highlights “chek,” “to” and “conection.” Each card shows the score, the margin over the runner-up, the corpus count and the context evidence.
+
+![After Apply selected changes, the corrected passage fixes all three errors and keeps “Kubernetes](../screenshots/lab-06-corrected-text.png)
+
+Figure 6. After Apply selected changes, the corrected passage fixes all three errors and keeps “Kubernetes.”
+
+![The Flask terminal prints the original and corrected text for each applied request](../screenshots/lab-07-terminal-output.png)
+
+Figure 7. The Flask terminal prints the original and corrected text for each applied request.
+
+![Failure case: “meting” gets a confident suggestion, “cancalled” defaults to Keep original because the evidence is weak, and “sow” is not flagged](../screenshots/lab-08-failure-review.png)
+
+Figure 8. Failure case: “meting” gets a confident suggestion, “cancalled” defaults to Keep original because the evidence is weak, and “sow” is not flagged.
+
+![After applying, “cancalled” and the real-word error “sow” remain in the output](../screenshots/lab-09-failure-result.png)
+
+Figure 9. After applying, “cancalled” and the real-word error “sow” remain in the output.
+
+![Order comparison where the outcome differs](../screenshots/lab-10-order-comparison-differs.png)
+
+Figure 10. Order comparison where the outcome differs. Spelling first exposes “student” and “have” to the grammar rules and gives “Several students … She has.” Grammar first sees only misspellings and leaves “Several student … She have.”
+
+![Order comparison where grammar first edits before spelling](../screenshots/lab-11-order-comparison-same.png)
+
+Figure 11. Order comparison where grammar first edits before spelling. Both strategies reach “They are receiving an invitation.”
 
 ## References
 
