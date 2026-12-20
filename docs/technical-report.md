@@ -9,9 +9,7 @@ NLP Applications · Assignment 1 · Problem Statement 2 · Group 47
 | Kavirayani Shankara Phanindra Sarma | 2025aa05471 |
 | Maria Philomine Preethi L | 2025aa05900 |
 
-Code repository: https://github.com/2025aa05471/NLPApplicationAssignmentGroup47
-
-The browser app handles spelling and wrong-word suggestions. The batch experiment compares the order of lightweight spelling and grammar corrections. See the [repository README](../README.md) for installation and reproduction commands.
+The browser app handles spelling and wrong-word suggestions. The batch experiment compares the order of lightweight spelling and grammar corrections. See the [README](../README.md) in the submitted code for installation and reproduction commands.
 
 ## Where to find each requirement
 
@@ -41,7 +39,56 @@ score(candidate) = 0.45 × ln(1 + frequency)
 
 The sum considers the left and right bigrams within the current sentence. Dividing bigram counts by smoothed unigram counts favors characteristic combinations and limits spikes for rare words. The frequency term uses the observed count when available and a fixed prior of 16 for modern words missing from the corpus. The air-travel cue is a hand-written heuristic for the pair plane/plain, because Brown has too few travel sentences for bigram evidence to separate them. It requires two signals. An air-travel word (for example “pilot,” “flight,” “airport,” “gate”) must appear anywhere in the same sentence. A boarding or exit verb (for example “boarded,” “entered,” “left,” “flew”) must appear up to three words before the noun. Neither signal alone triggers it.
 
-The cue was first written for one sentence, “The pilot left the plain at noon.” To test whether it generalizes, we widened the rule (air-travel word before or after the noun, a short window for the verb, a few more cue words) and wrote new sentences afterwards. With the cue on, 4 of 4 new air-travel sentences (“We entered the plain at the airport,” “The pilot flew the plain to Denver,” and two more) are corrected to “plane,” and 3 of 3 new non-air-travel controls stay unchanged (“Cattle grazed on the plain near the airport,” “The farmers left the plain after the harvest,” and “The pilot looked across the plain at dawn”). With the cue off, the same 4 sentences stay uncorrected. On the main evaluation sets the cue accounts for one case: without it the contextual checker corrects 29 of 35 errors (82.86%) instead of 30 (85.71%) and reaches 86.96% sentence correctness instead of 89.13%. The cue is therefore a small, disclosed addition and the headline numbers do not depend on it. It covers one confusion pair only. Other pairs, such as sow/sew, have no equivalent cue (see S40). A contextual alert requires a score gain of 1.65 and a context-only gain of 1.65 over the original. Preselection requires supporting evidence and a lead of at least 0.65 over the runner-up. Comparable contextual support for competing words, such as “cake” and “car,” leaves the choice to the user. Suggestions for unknown capitals require stronger evidence. These thresholds are heuristic. Scores indicate relative ranking within one issue. Each suggestion card states the winning score, its margin over the runner-up, the corpus count and the context evidence, so the user can see why a word was preselected or kept.
+The cue was first written for one sentence, “The pilot left the plain at noon.” To test whether it generalizes, we widened the rule (air-travel word before or after the noun, a short window for the verb, a few more cue words) and wrote new sentences afterwards. With the cue on, 4 of 4 new air-travel sentences (“We entered the plain at the airport,” “The pilot flew the plain to Denver,” and two more) are corrected to “plane,” and 3 of 3 new non-air-travel controls stay unchanged (“Cattle grazed on the plain near the airport,” “The farmers left the plain after the harvest,” and “The pilot looked across the plain at dawn”). With the cue off, the same 4 sentences stay uncorrected. On the main evaluation sets the cue accounts for one case: without it the contextual checker corrects 29 of 35 errors (82.86%) instead of 30 (85.71%) and reaches 86.96% sentence correctness instead of 89.13%. The cue is therefore a small, disclosed addition and the headline numbers do not depend on it. It covers one confusion pair only. Other pairs, such as sow/sew, have no equivalent cue (see S40). A contextual alert requires a score gain of 1.65 and a context-only gain of 1.65 over the original. Preselection requires supporting evidence and a lead of at least 0.65 over the runner-up. Comparable contextual support for competing words, such as “cake” and “car,” leaves the choice to the user. Suggestions for unknown capitals require stronger evidence. The thresholds are heuristic, and the next two subsections show what happens when each one moves. Scores indicate relative ranking within one issue. Each suggestion card states the winning score, its margin over the runner-up, the corpus count and the context evidence, so the user can see why a word was preselected or kept.
+
+### How lexical similarity is handled
+
+Lexical similarity is a filter, not a score. Every dictionary word within one edit (insertion, deletion, substitution or adjacent transposition) is a candidate, and all of them start equal. Ranking among them uses corpus frequency and neighbor evidence only. The Soundex fallback adds two-edit words and same-sound words when no one-edit word exists, and it is the only place where pronunciation matters. This choice keeps the ranking explainable and avoids a fitted edit-cost model that the small dataset could not support. It has a cost. Edit costs are not weighted, so a likely keyboard slip and an unlikely one rank the same, and a correct word that is two edits away is missed unless the fallback applies. “Cancelled” is found for “cancalled” but “canceled” is not (S18), and “appl” goes to “apply,” which is more frequent than “apple” (G18).
+
+### Parameter justification
+
+Three values control how cautious the checker is. We swept each one on its own while the others stayed at their chosen value, and recorded the contextual checker's results on both datasets. The columns show detection precision (P), detection recall (R), labelled errors corrected (of 35), clean tokens changed (of 266), sentences correct on the spelling set (of 46) and sentences correct on the grammar set after spelling then grammar (of 34).
+
+**Frequency weight (0.45).** This weight scales ln(1 + frequency) against the context evidence. It decides whether a common word can outvote a neighbor-supported one.
+
+| Value | P | R | Corrected | Clean changed | Spelling sentences | Grammar sentences |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.00 | 97.06% | 94.29% | 27 | 0 | 38 | 27 |
+| 0.20 | 97.06% | 94.29% | 28 | 0 | 39 | 26 |
+| 0.30 | 97.06% | 94.29% | 29 | 0 | 40 | 26 |
+| **0.45** | 97.06% | 94.29% | **30** | 0 | **41** | 26 |
+| 0.60 | 96.97% | 91.43% | 29 | 0 | 40 | 26 |
+| 1.00 | 96.97% | 91.43% | 29 | 0 | 40 | 26 |
+
+With no frequency term the checker loses 3 corrections, because it cannot prefer a common word when the neighbors give no evidence. With a weight of 0.6 or more, frequent words outvote the context and recall drops. Only 0.45 gives the best result among the values tried, so this value is the most sensitive of the three. We chose it as the best of a coarse sweep. Its neighbors lose one case each.
+
+**Context gain (1.65).** A real-word alternative must beat the written word by this much, in total score and in context evidence alone. It controls how readily a valid word is questioned.
+
+| Value | P | R | Corrected | Clean changed | Spelling sentences | Grammar sentences |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.00 | 86.84% | 94.29% | 30 | 4 | 38 | 27 |
+| 0.65 | 94.29% | 94.29% | 30 | 1 | 40 | 26 |
+| 1.30 | 97.06% | 94.29% | 30 | 0 | 41 | 26 |
+| **1.65** | 97.06% | 94.29% | 30 | 0 | 41 | 26 |
+| 2.00 | 97.06% | 94.29% | 30 | 0 | 41 | 26 |
+| 2.50 | 96.97% | 91.43% | 29 | 0 | 40 | 26 |
+
+Values from 1.30 to 2.00 give identical results, so 1.65 sits inside a plateau and the exact number matters little. Below 1.0 the checker starts changing correct words (4 clean tokens at 0, a 1.5% false correction rate). Above 2.0 it starts missing real errors. We put the value in the middle of the safe range because a false alarm on a correct word costs more than a missed real-word error.
+
+**Preselection margin (0.65).** The top candidate must lead the runner-up by this much to be preselected. Otherwise the original is kept and the user chooses.
+
+| Value | P | R | Corrected | Clean changed | Spelling sentences | Grammar sentences |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.25 | 97.06% | 94.29% | 30 | 0 | 41 | 27 |
+| 0.45 | 97.06% | 94.29% | 30 | 0 | 41 | 27 |
+| **0.65** | 97.06% | 94.29% | 30 | 0 | 41 | 26 |
+| 0.85 | 97.06% | 94.29% | 29 | 0 | 40 | 26 |
+| 1.05 | 97.06% | 94.29% | 28 | 0 | 39 | 26 |
+| 1.50 | 97.06% | 94.29% | 28 | 0 | 39 | 26 |
+
+Detection does not depend on the margin, because it only decides whether a flagged word is preselected. Raising it to 0.85 or more loses one or two corrections. Lowering it to 0.45 gains one grammar-set sentence (G15, “ar,” where “are” leads “as” by 0.50). We still use 0.65. A margin between 0.45 and 0.65 fixes one case here, but this set has no case showing what an overconfident preselection costs on unseen text, and an automatic wrong edit is worse than asking the user.
+
+These sweeps use the same cases that were used to refine the checker, so they show how sensitive the results are, not how well the values would transfer to new text. The values were chosen by hand before this sweep and the sweep did not change them.
 
 The vocabulary and phrase list are inspectable in [data](../data/). To recreate the counts, download [the Brown archive](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip) and run `python build_model.py /path/to/brown.zip`. The builder preserves unigrams and includes word pairs seen at least twice. See the [corpus redistribution notice](../data/BROWN-README.txt).
 
@@ -168,6 +215,8 @@ flowchart TD
     H --> J["Validate once and present final text"]
     I --> J
 ```
+
+*Figure A. Proposed integrated architecture. Text is preprocessed once, spelling and grammar analysis run on the protected text, and both feed one shared candidate list. Edit sets are ranked and conflicts are resolved together. High-confidence edits are applied, ambiguous ones go to the user, and a single validation pass produces the final text.*
 
 ### Design questions at a glance
 

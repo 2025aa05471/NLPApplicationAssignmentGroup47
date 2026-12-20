@@ -9,8 +9,6 @@ NLP Applications · Assignment 1 · Problem Statement 2 · Group 47
 | Kavirayani Shankara Phanindra Sarma | 2025aa05471 |
 | Maria Philomine Preethi L | 2025aa05900 |
 
-Code repository: https://github.com/2025aa05471/NLPApplicationAssignmentGroup47
-
 A Flask app that highlights English spelling and word-choice errors, ranks possible corrections, and lets the user accept, reject, or choose an alternative. A grammar component corrects subject–verb agreement, indefinite articles and plural agreement after quantifiers. The app and the batch experiment compare spelling-first and grammar-first correction.
 
 ![The browser app showing highlighted original text, ranked suggestions, and the corrected result](screenshots/lab-06-corrected-text.png)

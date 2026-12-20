@@ -49,6 +49,8 @@ GIVEN_NAMES = set((DATA / "given_names.txt").read_text().split())         # capi
 SUPPLEMENTAL_FREQUENCY = 16   # prior count for MODERN_WORDS that Brown does not contain
 PHRASE_BONUS = 6.0            # added when a neighboring pair is in the curated phrase list
 CONTEXT_MARGIN = 0.65         # minimum lead over the runner-up before a candidate is preselected
+CONTEXT_GAIN = 1.65           # minimum score and context gain a real-word alternative needs over the written word
+FREQUENCY_WEIGHT = 0.45       # weight of ln(1 + frequency) against context evidence (the baseline uses 1)
 FALLBACK_BUDGET = 10          # maximum expensive two-edit searches per request (bounds latency)
 
 # --- Topic cue for plane/plain ----------------------------------------------------------
@@ -263,7 +265,7 @@ class SpellChecker:
             # --- Score candidates --------------------------------------------------------
             # The baseline uses frequency only. The contextual checker halves the frequency
             # weight so that neighboring words can outvote a merely common candidate.
-            frequency_weight = 1 if baseline else 0.45
+            frequency_weight = 1 if baseline else FREQUENCY_WEIGHT
             evidence = {candidate: 0 if baseline else self.context_score(candidate, left, right, topic_cue)
                         for candidate in candidates | {word}}
             ranked = sorted(
@@ -274,8 +276,8 @@ class SpellChecker:
             # A real-word alternative must beat the written word clearly, in total and in context.
             if kind == "Context":
                 original_score = frequency_weight * math.log1p(self.frequency(word)) + evidence[word]
-                if (not ranked or ranked[0][0] - original_score < 1.65
-                        or evidence[ranked[0][1]] - evidence[word] < 1.65):
+                if (not ranked or ranked[0][0] - original_score < CONTEXT_GAIN
+                        or evidence[ranked[0][1]] - evidence[word] < CONTEXT_GAIN):
                     continue
             # Unknown capitalized words are probably proper nouns. Ignore them with no candidates.
             if kind == "Spelling" and original[0].isupper() and not ranked:
