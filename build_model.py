@@ -6,12 +6,18 @@ from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 
+# Brown files are named brown/cXNN (for example brown/ca01). Other archive members are ignored.
 WORD = re.compile(r"[a-z]+(?:'[a-z]+)*")
 SOURCE_FILE = re.compile(r"brown/c[a-z][0-9]{2}")
 OUTPUT = Path(__file__).parent / "data" / "model.json"
 
 
 def build(archive):
+    """Count lower-case words and adjacent word pairs in the tagged Brown Corpus files.
+
+    A pair is never counted across a non-word token such as punctuation. Pairs seen only once
+    are dropped to keep the bundled model small.
+    """
     unigrams, bigrams = Counter(), Counter()
     with ZipFile(archive) as corpus:
         sources = sorted(name for name in corpus.namelist() if SOURCE_FILE.fullmatch(name))

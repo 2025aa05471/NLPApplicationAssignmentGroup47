@@ -1,3 +1,4 @@
+"""Unit tests for candidate generation, ranking, grammar rules and order comparison."""
 import pytest
 
 from checker import SpellChecker, soundex
@@ -10,6 +11,7 @@ def checker():
 
 
 def grammar(checker, text):
+    """Run only the grammar component, using the checker's vocabulary and corpus counts."""
     return correct_grammar(text, checker.vocabulary, checker.counts)
 
 
@@ -80,3 +82,22 @@ def test_order_changes_outcome(checker):
     outcome = compare_orders("Several studnet attended the lecture.", checker)
     assert outcome["spell_then_grammar"][1] == "Several students attended the lecture."
     assert outcome["grammar_then_spell"][1] == "Several student attended the lecture."
+
+# Sentences below were written after the plane/plain cue was generalized. They were not used to tune it.
+@pytest.mark.parametrize("text, expected", [
+    ("The passengers boarded the plain before the flight.", "The passengers boarded the plane before the flight."),
+    ("We entered the plain at the airport.", "We entered the plane at the airport."),
+    ("The pilot flew the plain to Denver.", "The pilot flew the plane to Denver."),
+    ("The flight crew boarded a plain at dawn.", "The flight crew boarded a plane at dawn."),
+])
+def test_air_travel_cue_generalizes(checker, text, expected):
+    assert checker.correct(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Cattle grazed on the plain near the airport.",
+    "The farmers left the plain after the harvest.",
+    "The pilot looked across the plain at dawn.",
+])
+def test_air_travel_cue_needs_both_signals(checker, text):
+    assert checker.correct(text) == text

@@ -1,3 +1,4 @@
+"""Endpoint tests using Flask's test client."""
 import pytest
 
 from app import app

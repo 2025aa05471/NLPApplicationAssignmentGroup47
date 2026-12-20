@@ -1,3 +1,6 @@
+// Front end for the spell checker. Talks to the Flask endpoints /api/check, /api/apply and /api/compare.
+
+// Page elements.
 const form = document.querySelector("#checker");
 const textInput = document.querySelector("#text");
 const glossary = document.querySelector("#glossary");
@@ -10,14 +13,19 @@ const checkButton = document.querySelector("#check");
 const applyButton = document.querySelector("#apply");
 const compareButton = document.querySelector("#compare");
 const strategies = document.querySelector("#strategies");
+// revision increases on every edit or new check. A response that arrives for an older revision is
+// dropped, so a slow request can never overwrite newer text.
 let revision = 0;
+// The text and glossary that were last checked. Apply and compare always use these, not the live textarea.
 let reviewed = null;
 
+/** Show a status or error message under the form. */
 function setStatus(message, error = false) {
   status.textContent = message;
   status.dataset.error = error;
 }
 
+/** Hide results when the input changes, because they no longer match the text. */
 function resetReview() {
   revision += 1;
   reviewed = null;
@@ -26,6 +34,7 @@ function resetReview() {
   setStatus("");
 }
 
+/** POST JSON and return the parsed reply. Throws with the server's message on an HTTP error. */
 async function post(path, data) {
   const response = await fetch(path, {
     method: "POST",
@@ -37,7 +46,9 @@ async function post(path, data) {
   return result;
 }
 
+/** Render the original text with each suspect word wrapped in a clickable <mark>. */
 function drawOriginal(text, issues) {
+  // Array.from splits by code point, matching the character offsets that Python returns.
   const characters = Array.from(text);
   let end = 0;
   original.replaceChildren();
@@ -60,6 +71,7 @@ function drawOriginal(text, issues) {
   original.append(characters.slice(end).join(""));
 }
 
+/** Render one card per issue: the reason, and a menu of alternatives with their scores. */
 function drawOptions(issues) {
   cards.replaceChildren();
   for (const issue of issues) {
@@ -81,6 +93,7 @@ function drawOptions(issues) {
       const label = `${alternative.text} · score ${alternative.score.toFixed(2)}`;
       choice.add(new Option(label, alternative.text));
     }
+    // Preselect only a confident recommendation. Otherwise the default is "Keep original".
     choice.value = issue.recommended ?? "";
     choice.disabled = !issue.alternatives.length;
     card.append(description, choice);
@@ -121,6 +134,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+// Send the chosen replacements. Menus left on "Keep original" are not sent.
 applyButton.addEventListener("click", async () => {
   if (!reviewed) return;
   const requestRevision = revision;
@@ -142,6 +156,7 @@ applyButton.addEventListener("click", async () => {
   }
 });
 
+// Show the intermediate and final text of both correction orders.
 compareButton.addEventListener("click", async () => {
   if (!reviewed) return;
   const requestRevision = revision;

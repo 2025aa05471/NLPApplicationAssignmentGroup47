@@ -6,10 +6,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 DATA = Path(__file__).parent / "evaluation"
+# Cases chosen to cover agreement, prepositions, interacting errors, ambiguity and a clean control.
 SUBSET = ("G03", "G07", "G09", "G10", "G14", "G16", "G19", "G21")
 
 
 def main():
+    """Run the eight-sentence subset through Harper and the macOS proofreader and save raw output."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--harper", required=True, type=Path, help="Path to the Harper CLI executable")
     parser.add_argument("--apple", required=True, type=Path, help="Path to the compiled Swift helper")

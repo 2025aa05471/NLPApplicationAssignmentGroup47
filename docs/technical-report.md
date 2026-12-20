@@ -13,6 +13,19 @@ Code repository: https://github.com/2025aa05471/NLPApplicationAssignmentGroup47
 
 The browser app handles spelling and wrong-word suggestions. The batch experiment compares the order of lightweight spelling and grammar corrections. See the [repository README](../README.md) for installation and reproduction commands.
 
+## Where to find each requirement
+
+| Requirement | Section |
+|---|---|
+| Task A: virtual lab, web interface, reproducible commands | [Virtual lab evidence](#virtual-lab-evidence) and the repository README |
+| Task A: candidate generation, ranking, abstention, justification of parameters | [Method](#method) |
+| Task A: dataset, baseline comparison, metric definitions | [Task A evaluation](#task-a-evaluation) |
+| Task A: at least three failure cases | [Failure analysis](#failure-analysis) |
+| Task B: dataset, limitations of the Task A checker | [Task B experiment](#task-b-experiment) and [Limitations of the Task A checker](#limitations-of-the-task-a-checker-on-the-grammar-set) |
+| Task B: strategy comparison and the five analysis questions | [Answers to the analysis questions](#answers-to-the-analysis-questions) |
+| Task B: existing products | [Existing writing tools](#existing-writing-tools) |
+| Task B: architecture, design questions, approach comparison, diagram | [Proposed integrated architecture](#proposed-integrated-architecture) |
+
 ## Method
 
 `checker.py` preserves character offsets and keeps punctuation, casing, and whitespace when applying word replacements. The candidate generator tests deletions, insertions, substitutions, and adjacent transpositions against a dictionary derived from the Brown Corpus and a manually curated supplement of modern terms. When no one-edit word exists, a fallback searches two-edit words and same-sound words. Same-sound words share a Soundex code and differ in length by at most one letter. The fallback runs only for words of 5–12 letters and at most 10 times per request, which bounds the worst case to about 1.3 s for 20 unknown long words. A short list of word groups such as `their/there/they're` adds candidates for contextual errors that pass dictionary lookup. A bundled list protects capitalized given names, including at the start of sentences. The app also protects glossary entries, recognized abbreviations, URLs, email addresses, and numbered identifiers. An unknown all-caps word of four or more letters can be considered for correction. The recommended replacement keeps the capitalization.
@@ -23,10 +36,12 @@ The baseline flags unknown words after the same preprocessing and protections. I
 score(candidate) = 0.45 × ln(1 + frequency)
                  + Σ ln(1 + 300 × bigram count / (unigram count + 30))
                  + 6.0 if a neighboring pair appears in the phrase list
-                 + 3.0 for the plane candidate in a boarding or exit context
+                 + 3.0 for "plane" when the sentence has an air-travel cue (see below)
 ```
 
-The sum considers the left and right bigrams within the current sentence. Dividing bigram counts by smoothed unigram counts favors characteristic combinations and limits spikes for rare words. The frequency term uses the observed count when available and a fixed prior of 16 for modern words missing from the corpus. The aviation cue combines a nearby action such as “boarded” or “left” with an aviation term such as “pilot.” A contextual alert requires a score gain of 1.65 and a context-only gain of 1.65 over the original. Preselection requires supporting evidence and a lead of at least 0.65 over the runner-up. Comparable contextual support for competing words, such as “cake” and “car,” leaves the choice to the user. Suggestions for unknown capitals require stronger evidence. These thresholds are heuristic. Scores indicate relative ranking within one issue. Each suggestion card states the winning score, its margin over the runner-up, the corpus count and the context evidence, so the user can see why a word was preselected or kept.
+The sum considers the left and right bigrams within the current sentence. Dividing bigram counts by smoothed unigram counts favors characteristic combinations and limits spikes for rare words. The frequency term uses the observed count when available and a fixed prior of 16 for modern words missing from the corpus. The air-travel cue is a hand-written heuristic for the pair plane/plain, because Brown has too few travel sentences for bigram evidence to separate them. It requires two signals. An air-travel word (for example “pilot,” “flight,” “airport,” “gate”) must appear anywhere in the same sentence. A boarding or exit verb (for example “boarded,” “entered,” “left,” “flew”) must appear up to three words before the noun. Neither signal alone triggers it.
+
+The cue was first written for one sentence, “The pilot left the plain at noon.” To test whether it generalizes, we widened the rule (air-travel word before or after the noun, a short window for the verb, a few more cue words) and wrote new sentences afterwards. With the cue on, 4 of 4 new air-travel sentences (“We entered the plain at the airport,” “The pilot flew the plain to Denver,” and two more) are corrected to “plane,” and 3 of 3 new non-air-travel controls stay unchanged (“Cattle grazed on the plain near the airport,” “The farmers left the plain after the harvest,” and “The pilot looked across the plain at dawn”). With the cue off, the same 4 sentences stay uncorrected. On the main evaluation sets the cue accounts for one case: without it the contextual checker corrects 29 of 35 errors (82.86%) instead of 30 (85.71%) and reaches 86.96% sentence correctness instead of 89.13%. The cue is therefore a small, disclosed addition and the headline numbers do not depend on it. It covers one confusion pair only. Other pairs, such as sow/sew, have no equivalent cue (see S40). A contextual alert requires a score gain of 1.65 and a context-only gain of 1.65 over the original. Preselection requires supporting evidence and a lead of at least 0.65 over the runner-up. Comparable contextual support for competing words, such as “cake” and “car,” leaves the choice to the user. Suggestions for unknown capitals require stronger evidence. These thresholds are heuristic. Scores indicate relative ranking within one issue. Each suggestion card states the winning score, its margin over the runner-up, the corpus count and the context evidence, so the user can see why a word was preselected or kept.
 
 The vocabulary and phrase list are inspectable in [data](../data/). To recreate the counts, download [the Brown archive](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip) and run `python build_model.py /path/to/brown.zip`. The builder preserves unigrams and includes word pairs seen at least twice. See the [corpus redistribution notice](../data/BROWN-README.txt).
 
@@ -64,6 +79,17 @@ The [virtual-lab evidence](#virtual-lab-evidence) shows S18 and S40 in the brows
 
 The [grammar dataset](../evaluation/grammar_cases.json) has 34 sentences and 28 annotated errors. It covers spelling only, grammar only, mixed errors, contextual errors, ambiguous targets, and clean inputs. Its grammar labels include subject–verb agreement, indefinite articles, prepositions, word form, and tense. The clean controls include subjunctive “I were,” an initialism preceded by “an,” an object pronoun (“make it do”), an acronym read as a word (“a NASA lab”) and quantifiers before correct plurals. G28–G34 were added to test the new rules and the false positives found in review.
 
+### Limitations of the Task A checker on the grammar set
+
+The Task A checker (“Spelling only” in the results) produces the exact reference sentence for 16 of 34 cases and corrects 8 of 28 labelled errors. It changes none of the 193 unlabelled word tokens, and it leaves all 11 clean controls unchanged. The 18 sentences it gets wrong fall into four groups.
+
+| Group | Cases | What the checker did | Why |
+|---|---|---|---|
+| Grammar error with valid words | G03, G04, G05, G06, G31 (agreement, article, plural) | Left the sentence unchanged. | Every word is in the dictionary and the checker only reconsiders words in its confusion list. It has no notion of agreement or articles. The grammar rules added below fix all five. |
+| Grammar error outside the new rules | G07 preposition, G08 word form, G24 tense | Left the sentence unchanged. | “Arrived to” and “was believe” need syntactic or lexical knowledge. “Yesterday he walks” needs a time-adverb and tense rule. No rule covers these, so they remain unsolved. |
+| Spelling fixed, grammar left broken | G09 “a urgent,” G10 “an uniform,” G14 “She have,” G30, G32 “Several student” | Repaired the typo only. | The corrected word is right, but the surrounding article, verb or noun number no longer fits it. This is the main finding: spelling repair alone passes the error on. |
+| Wrong or missing spelling decision | G12 “Thye,” G15 “ar,” G16 “to warm,” G18 “appl,” G19 “cak” | G12, G15, G19: kept the original. G16: no flag. G18: chose “apply.” | G12: “Thye” is capitalized, so a candidate needs context evidence of 2 or more, and it has none (“The” would also be wrong). G15: “are” leads “as” by 0.50, below the 0.65 margin. G16: “was too” occurs 44 times and “was to” 199 times in Brown, so the gain stays below 1.65. G18: “apply” has 56 Brown occurrences and “apple” 9, and the neighbor “an” gives no evidence for either. G19: “car,” “cat,” “cap” and “cake” all have context support within 0.65, so the checker abstains by design. |
+
 The experimental component in `grammar.py` implements three rules.
 
 - **Subject–verb agreement.** It corrects a personal pronoun followed by a form of *be*, *have* or *do*. The rule skips the pronoun when the previous word is a causative or perception verb such as *make*, *let* or *see*, because “make it do” takes a bare infinitive. It also skips coordinated subjects such as “he and I.”
@@ -85,6 +111,20 @@ Prepositions, word form, and tense remain diagnostic cases for the evaluation. B
 | G14 · “She hvae” | “She have” → “She has” | “She hvae” → “She have” |
 | G32 · “Several studnet attended” | “Several student” → “Several students” | “Several studnet” → “Several student” |
 | G30 · “They is recieving a invitation” | “They is receiving a invitation” → “They are receiving an invitation” | “They are recieving an invitation” → “They are receiving an invitation” |
+
+#### Answers to the analysis questions
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Does the order of correction change the final output? | Yes. | Spelling first gives 26 correct sentences and grammar first gives 22. The outputs differ in four cases: G09, G10, G14 and G32. |
+| Does spelling correction introduce or propagate grammatical errors? | It propagates them, and in one case it creates one. | Spelling only leaves “a urgent,” “an uniform,” “She have” and “Several student.” In G18 it turns “an appl” into “an apply,” which is an invalid noun phrase. |
+| Does grammar correction interfere with valid spelling candidates? | Not on this set. | In G30 the grammar edit runs first and the spelling choice stays the same, because the spelling score only looks at the immediate neighbors. In G12 the grammar rule cannot fire at all, because “Thye” is not a pronoun yet. |
+| Can both strategies give grammatical but semantically different sentences? | Not in the automated runs. The risk exists. | G19 has three acceptable outputs (“cake,” “cap,” “car”). Both strategies abstain, so the user chooses in the app. |
+| Does either strategy change originally correct sentences? | No. | 0 of 193 unlabelled tokens changed in every strategy. All 11 clean controls are unchanged, including “If I were you,” “an MBA,” “a NASA lab” and “few good options.” |
+
+Where several corrections are valid (G19), the dataset lists every acceptable replacement and every acceptable full sentence. A strategy is correct if its output equals any listed sentence, so abstaining on an ambiguous word does not count as correct.
+
+#### Case notes
 
 Spelling repair exposed grammar cues. In G09 and G10 it made an unknown word recognizable to the article rule. In G14 it exposed an agreement error in the verb. The grammar-first run left those issues until after its only grammar pass. G32 repeats the G14 pattern for plural agreement. G30 is the one mixed case where the grammar-first pass edits the sentence before spelling. Both orders reach the same final sentence because the article and agreement edits do not touch the misspelled word. In G12 both orders retain “Thye,” so the agreement rule never sees the expected pronoun. In G18 both orders select “apply” for “appl,” creating an invalid noun phrase. Neither order produced two grammatical outputs with different meanings on this set. G19 illustrates that risk because “cake,” “cap,” and “car” give grammatical sentences with different meanings. The dataset accepts all three, and both pipelines leave the ambiguous edit for review. Both preserved the clean controls, including “If I were you.” The JSON records the intermediate and final sentence for every case.
 
@@ -129,6 +169,20 @@ flowchart TD
     I --> J
 ```
 
+### Design questions at a glance
+
+| Design question | Proposed answer | Experimental basis |
+|---|---|---|
+| How to separate spelling errors, grammar errors and wrong-word usage? | A word absent from the dictionary is a spelling error. A valid word that fails an agreement or morphology check is a grammar error. A valid word that fits its neighbors worse than a close alternative is a contextual error. | S-cases for non-words and real words, G03 to G06 for grammar with valid words, G16 and G17 for contextual words. |
+| How do POS tagging, morphology, dependency parsing or embeddings help? | POS and morphology tags replace the pronoun and quantifier lists. Dependency links connect a subject to its verb across other words. Contextual embeddings rank in-vocabulary alternatives beyond adjacent words. | The rules fail on G07, G08 and G24, and the bigram score misses G16 (“to warm”). |
+| Which correction runs first? | Spelling first for unknown words, because an unknown word blocks the grammar rules. Overlapping proposals are scored together. | Spelling first is better by 4 sentences, and the difference comes from G09, G10, G14 and G32. |
+| How are conflicts resolved? | Score the original, each single edit and a small set of compatible combinations. Keep the highest-scoring set. If the lead is small, ask the user. | G12 and G18 show a single early lexical choice hiding or breaking the intended syntax. |
+| How is a meaning change detected? | Compare the content words, negation, numbers and named entities before and after, and re-parse the result. | G19: “cake,” “cap” and “car” are all grammatical and mean different things. |
+| How are repeated corrections, propagation and extra edits avoided? | Run each component once, keep the original span and reason for every edit, validate once, and surface any new warning instead of rewriting. | Each strategy applies each component once. 0 of 193 clean tokens changed. |
+| When is user confirmation requested? | When plausible candidates differ in meaning, when the margin is below the threshold, or when components disagree. | The 0.65 margin and the competing-meaning rule keep G19 and S20 unselected. |
+
+### Comparing integration approaches
+
 | Criterion | Sequential pipeline (spelling, then rules) | Joint contextual model |
 |---|---|---|
 | Correction accuracy and context | 67.86% correction accuracy and 76.47% sentence correctness on the 34-case set. Uses only adjacent words, so long-range agreement is missed. | Not measured here. Can use the whole sentence, so it should handle long-range agreement and ambiguous nouns better. |
@@ -158,7 +212,7 @@ python3 -m venv .venv
 
 ![Tests and baseline metrics](../screenshots/lab-01-tests-and-spelling-metrics.png)
 
-Figure 1. The test suite passes (26 tests) and the evaluation prints the dictionary-baseline spelling metrics.
+Figure 1. The test suite passes (26 tests when captured) and the evaluation prints the dictionary-baseline spelling metrics. Seven tests for the air-travel cue were added later. The final suite has 33 tests, and the evaluation results are unchanged.
 
 ![Contextual checker metrics](../screenshots/lab-02-contextual-metrics.png)
 

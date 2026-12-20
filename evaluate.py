@@ -11,10 +11,13 @@ DIRECTORY = Path(__file__).parent / "evaluation"
 
 
 def fraction(numerator, denominator):
+    """Ratio rounded to 4 places, or None when the denominator is zero."""
     return round(numerator / denominator, 4) if denominator else None
 
 
 class Metrics:
+    """Accumulates the counts behind every metric reported in the technical report."""
+
     def __init__(self):
         self.counts = Counter({key: 0 for key in (
             "true_positives", "false_positives", "false_negatives", "gold_errors",
@@ -23,10 +26,15 @@ class Metrics:
         )})
 
     def record(self, row, output, findings=None):
+        """Score one sentence. ``output`` is the corrected text, ``findings`` the flagged tokens.
+
+        Tokens are compared by index, which is valid because every method changes single words only.
+        """
         original = list(token_matches(row["original"]))
         corrected = list(token_matches(output))
         if len(original) != len(corrected):
             raise ValueError(f"{row['id']} violates the experiment's single-token edit contract.")
+        # gold: token index -> set of acceptable replacements for that labelled error.
         gold = {edit["token_index"]: set(edit["acceptable"]) for edit in row["edits"]}
         changes = {index: after.group() for index, (before, after)
                    in enumerate(zip(original, corrected)) if before.group() != after.group()}
@@ -49,6 +57,7 @@ class Metrics:
             })
 
     def summary(self, detection=False):
+        """Return the metrics. Detection precision, recall and F1 need flagged tokens (Task A only)."""
         counts = self.counts
         result = {**counts, "correction_accuracy": fraction(counts["corrected_errors"], counts["gold_errors"]),
                   "false_correction_rate": fraction(counts["clean_tokens_changed"], counts["clean_tokens"]),
@@ -64,6 +73,7 @@ class Metrics:
 
 
 def run_spelling(checker, rows):
+    """Task A: compare the dictionary baseline with the contextual checker."""
     methods = {"dictionary_baseline": True, "contextual": False}
     stats = {name: Metrics() for name in methods}
     details = []
@@ -80,6 +90,7 @@ def run_spelling(checker, rows):
 
 
 def run_grammar(checker, rows):
+    """Task B: compare spelling only, spelling then grammar, and grammar then spelling."""
     methods = ("spelling_only", "spell_then_grammar", "grammar_then_spell")
     stats = {name: Metrics() for name in methods}
     details = []
@@ -94,6 +105,7 @@ def run_grammar(checker, rows):
 
 
 def main():
+    """Run both experiments, print the metrics and save every case to JSON."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DIRECTORY / "results.json")
     args = parser.parse_args()
