@@ -10,6 +10,7 @@ SUBSET = ("G03", "G07", "G09", "G10", "G14", "G16", "G19", "G21")
 
 
 def main():
+    """Send the shared subset to Harper and the macOS checker and save raw output."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--harper", required=True, type=Path, help="Path to the Harper CLI executable")
     parser.add_argument("--apple", required=True, type=Path, help="Path to the compiled Swift helper")

@@ -12,6 +12,11 @@ OUTPUT = Path(__file__).parent / "data" / "model.json"
 
 
 def build(archive):
+    """Count lower-cased words and adjacent word pairs in the tagged Brown files.
+
+    Tags are stripped and any non-word token (punctuation, numbers) breaks the
+    bigram chain. Pairs seen only once are dropped to keep the model small.
+    """
     unigrams, bigrams = Counter(), Counter()
     with ZipFile(archive) as corpus:
         sources = sorted(name for name in corpus.namelist() if SOURCE_FILE.fullmatch(name))
